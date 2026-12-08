@@ -8,7 +8,7 @@ Bright and warm editorial wellness: a premium food and lifestyle magazine, never
 ## style.palette: Palette
 for: art, image | edit: owner
 
-Text and accents: forest green #0F3B24, leaf green #07803B, warm cream #F6F1E7, white, near-black; coral #D0473E as a highlight. Product accents: strawberry red (gummies), honey gold (honey sticks), sage (capsules), rust orange (TRUBLK). Text must contrast with what is behind it: light area -> forest green or near-black; dark area or saturated colour field -> cream or white. Coral and the product accents are for a marker stroke or highlight band only, never for lines of text on a background of the same colour family.
+Brand palette (from therapeiazoi.com): deep forest #0A2D28, deep green #034437, leaf green #07803B, fresh green #4CB92B, mint #7FD99F, warm cream #F4EFE3, sand #EDEAE0, off-white #FFFDFA, butter #FCF4DD, sage #D8E7BC, soft aqua #C4E1E2, warm gold #FAC228 (highlight only). Type on the website: Fraunces serif headings, Instrument Sans body. Text must contrast with what is behind it: light area -> deep forest or near-black; dark green area -> cream or white. Accents (fresh green, mint, warm gold) are for a marker stroke, highlight band or one key word, never for lines of text on a background of the same colour family. NEVER use red, coral, rust, orange, pink, purple or blue for a background, colour field, panel, card or text; red or rust appears only where it is printed on a real product pack.
 
 ## style.light: Light and surfaces
 for: art | edit: owner

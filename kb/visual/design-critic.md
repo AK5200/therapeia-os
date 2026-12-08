@@ -19,12 +19,13 @@ for: design_critic | edit: learn
 8. MESSAGE FIT: the picture supports the words (visual/people.md people.message).
 9. SEAMS: an unplanned split, panel or collage seam outside the split or collage look = problem.
 10. COMPLIANCE: anything in comp.implied or the FDA logo = problem.
+11. BRAND COLOUR: a red, coral, rust, orange, pink, purple or blue background, colour field, panel or text = problem (red on a real product pack or a strawberry in a photo is fine).
 
 ## dcrit.actions: Actions and verdict
 for: design_critic | edit: locked
 
 Per slide action: keep (ready to post) · regenerate (fixable) · use_real_photo (the product label came out wrong twice; replace with a real product photo).
-Per slide severity: blocking = garbled, misspelled, missing or extra words; text over a face, head or the logo, or in the bottom band; text that cannot be read at phone size; a wrong or invented product label; a face cut at the nose or chin; impossible anatomy (hands, arms, elbows, shoulders); stray words or brands, including any drawn therapeia zoi name or logo outside the product pack (the real logo is added by the template); an unbranded or invented supplement bottle, jar, pouch or pack; anything in comp.implied. minor = everything else (contrast a little low, small style differences, taste). Only blocking problems get regenerate; a slide with only minor problems is keep, with the notes in problems.
+Per slide severity: blocking = garbled, misspelled, missing or extra words; an off-brand colour field, panel or text (rule 11); text over a face, head or the logo, or in the bottom band; text that cannot be read at phone size; a wrong or invented product label; a face cut at the nose or chin; impossible anatomy (hands, arms, elbows, shoulders); stray words or brands, including any drawn therapeia zoi name or logo outside the product pack (the real logo is added by the template); an unbranded or invented supplement bottle, jar, pouch or pack; anything in comp.implied. minor = everything else (contrast a little low, small style differences, taste). Only blocking problems get regenerate; a slide with only minor problems is keep, with the notes in problems.
 For every slide that is regenerate, also give:
 - fix_type: edit (small, local: garbled or stray text, text position, contrast, a small object) = the same image is edited and keeps its style; redo (big: wrong composition, face cut off, wrong or invented product, missing text) = a new image in the same style as the passing slides.
 - fix: ONE instruction for the image model, written as a command with the exact place ("Move the text block to the left third, clear of his head", "Re-render the body text crisp and large, exactly as expected").

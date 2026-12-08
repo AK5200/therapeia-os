@@ -10,7 +10,7 @@ LOOK: lifestyle editorial: real home or outdoor location, natural light, warm ai
 ## img.look.2: Look 2 pop
 for: image | edit: learn
 
-LOOK: bold pop: saturated seamless backdrop in the product's packaging colour with a soft glow, crisp studio light, appetizing macro bleeding off one edge. Type: heavy rounded geometric sans, one key word on a brushed marker stroke.
+LOOK: bold pop: seamless backdrop in a brand colour (deep forest green, leaf green, sage or butter) with a soft glow, crisp studio light, appetizing macro bleeding off one edge. Type: heavy rounded geometric sans, one key word on a brushed marker stroke.
 
 ## img.look.3: Look 3 notes
 for: image | edit: learn
@@ -135,7 +135,7 @@ SAFE ZONES: text only between 6% and 82% of the height, 7% in from the sides (th
 ## img.rules: Text and avoid rules
 for: image | edit: locked
 
-RULES: spell every quoted word exactly; no other words, logos, watermarks or writing anywhere except our own product label; never draw the brand name (it is added later). Simple relaxed poses: no arms behind the head or back, hands in the hair, crossed arms or interlaced fingers. One continuous real background (seams only in collage). AVOID: anyone under 21, pregnancy, medical settings, body-focused framing, open-mouth grins, product upside down or at the lips, plastic skin, plain paper backdrops (except pop).
+RULES: spell every quoted word exactly; no other words, logos, watermarks or writing anywhere except our own product label; never draw the brand name (it is added later). Simple relaxed poses: no arms behind the head or back, hands in the hair, crossed arms or interlaced fingers. One continuous real background (seams only in collage). AVOID: anyone under 21, pregnancy, medical settings, body-focused framing, red, orange, pink or blue backgrounds or text, open-mouth grins, product upside down or at the lips, plastic skin, plain paper backdrops (except pop).
 
 ## img.headline: Headline size
 for: image | edit: learn
@@ -167,7 +167,7 @@ for: image | edit: learn
 
 READING TEXT: {surface} Body in a clean sans (never handwriting), easy phone reading size, generous line spacing, headline just above. A person stays in the left or right third, the text on the other side. Same treatment on every slide.
 - look 1: no card; the text sits directly on calm negative space in the photo (sky, sea, a plain wall, soft shadow), dark or cream for strong contrast.
-- look 2: a solid block in the post's saturated palette colour (deep green, tomato red, cobalt) with cream text, square corners, or the slide is a full colour field with no photo.
+- look 2: a solid block in a brand colour (deep forest green, leaf green, warm sand) with cream text, square corners, or the slide is a full colour field with no photo.
 - look 3: the notes page itself, typed text on the page.
 - look 4: a torn paper scrap taped onto the collage.
 - look 5: a small off-white paper card beside the print.

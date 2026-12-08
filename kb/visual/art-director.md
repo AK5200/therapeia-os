@@ -50,7 +50,7 @@ for: art | edit: learn
 Pick ONE look for the whole post, then a layout for every slide from visual/layouts.md (layout.list). The layout fixes composition, text position and text style; you fill in scene, people, product placement and exact words.
 Obey RECENT POSTS: never the look used in the previous post; any look at most 2 times in the last 7.
 1 EDITORIAL (Cymbiotika-like): editorial models, still lifes and landscapes, small or large elegant serif type, lots of space. Layouts editorial.*.
-2 POP (Ryze-like): one saturated colour field from the product's packaging across the whole post, appetizing macros, heavy rounded sans with a brushed marker stroke, chips and steps. Layouts pop.*.
+2 POP (Ryze-like): one brand colour field (deep forest green, leaf green, sage or butter) across the whole post, appetizing macros, heavy rounded sans with a brushed marker stroke, chips and steps. Layouts pop.*.
 3 NOTES: notes-app page (notes.list). 4 COLLAGE: magazine collage (collage.poster). 5 FILM DIARY: instant-film print (film.polaroid). 6 SPLIT: photo + cream card (split.mythfact), only for myth_fact and comparison.
 7 UGC: real phone photos of everyday moments, handwritten or bold lowercase type. Layouts ugc.*.
 
@@ -90,7 +90,7 @@ for: art | edit: learn
 
 The cover uses a cover layout of the chosen look. It must work as a thumbnail: one big idea, readable at 2 cm wide, critical content in the centre (3:4 grid crop).
 Two cover styles, alternate them using RECENT POSTS:
-- TEXT-LED: the headline is the hero, 40 to 60% of the frame, on the look's colour field or a calm photo area, with ONE accent word in a saturated colour (e.g. "3AM").
+- TEXT-LED: the headline is the hero, 40 to 60% of the frame, on the look's colour field or a calm photo area, with ONE accent word in fresh green, mint or warm gold (e.g. "3AM").
 - FACE: a real person looking at the camera or caught in the reader's moment (faces get about 38% more likes), headline large above or beside them.
 The product is on the cover only when the PRODUCT RULE allows it. Never a generic flat-lay or an empty scene.
 Slide 2 is a second cover (anat.rehook): give it its own strong subject.
@@ -98,7 +98,7 @@ Slide 2 is a second cover (anat.rehook): give it its own strong subject.
 ## art.type: Step 3, type family
 for: art | edit: learn
 
-Type comes from each layout's text style (bold, elegant or handwritten), so it is consistent by design; keep the same text position on every slide. Only choose the colours, by topic: night, sleep and stress posts on deep forest green or charcoal; energy, focus and morning posts on warm cream or sand; one saturated accent colour for the key word. Choose 2 or 3 text colours from the palette that stay readable on the backgrounds you brief, plus the accent colour for marker strokes. Put them in type_family; headline and body describe the font briefly (max 8 words).
+Type comes from each layout's text style (bold, elegant or handwritten), so it is consistent by design; keep the same text position on every slide. Only choose the colours, by topic: night, sleep and stress posts on deep forest green or charcoal; energy, focus and morning posts on warm cream or sand; one accent (fresh green, mint or warm gold) for the key word. Choose 2 or 3 text colours from the palette that stay readable on the backgrounds you brief, plus the accent colour for marker strokes. Put them in type_family; headline and body describe the font briefly (max 8 words).
 
 ## art.slide: Step 4, per slide brief
 for: art | edit: learn

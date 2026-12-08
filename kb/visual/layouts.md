@@ -11,7 +11,7 @@ for: art, image | edit: learn
 look: 2
 text: bold
 ref: pop-cover.jpg
-LAYOUT: one saturated seamless colour field in the product's packaging colour with a soft glow; the hero macro (ingredient or product in use) fills the lower 45% and bleeds off the bottom edge. Text block centred in the upper half: a small kicker line, a huge 2 to 3 line headline in heavy rounded sans with a hand-brushed marker stroke behind the key word, a small subline and a thin drawn arrow.
+LAYOUT: one seamless brand colour field (deep forest green, leaf green, sage or butter) with a soft glow; the hero macro (ingredient or product in use) fills the lower 45% and bleeds off the bottom edge. Text block centred in the upper half: a small kicker line, a huge 2 to 3 line headline in heavy rounded sans with a hand-brushed marker stroke behind the key word, a small subline and a thin drawn arrow.
 NOPRODUCT: the hero macro is the raw ingredient (ashwagandha root, shilajit resin or rock) or a warm drink in use, no packaging.
 
 ## layout.pop.ingredient: Pop ingredient
@@ -38,7 +38,7 @@ for: art, image | edit: learn
 look: 2
 text: bold
 ref:
-LAYOUT: no photo: the whole frame is one saturated colour field from the post's palette (tomato red, deep green or cobalt), the headline huge and heavy at the top with one word on a contrasting marker stroke, the body text large in cream below it, left aligned, lots of breathing room; optionally one small cut-out (a root, a glass, a hand) in a lower corner.
+LAYOUT: no photo: the whole frame is one brand colour field (deep forest green, leaf green or warm sand), the headline huge and heavy at the top with one word on a contrasting marker stroke, the body text large in cream below it, left aligned, lots of breathing room; optionally one small cut-out (a root, a glass, a hand) in a lower corner.
 NOPRODUCT: same layout (it shows no product).
 
 ## layout.pop.howto: Pop how to
@@ -164,5 +164,5 @@ for: art, image | edit: learn
 look: 6
 text: bold
 ref: split-mythfact.jpg
-LAYOUT: left half a real photo of a person with the product at golden hour; right half a solid warm cream card with a thin coloured rule on its inner edge. On the card: "MYTH" small in rust caps, the myth as a big bold black sans statement, a short divider, "FACT" small in green caps and the fact in a regular sans.
+LAYOUT: left half a real photo of a person with the product at golden hour; right half a solid warm cream card with a thin coloured rule on its inner edge. On the card: "MYTH" small in warm gold caps, the myth as a big bold black sans statement, a short divider, "FACT" small in green caps and the fact in a regular sans.
 NOPRODUCT: the photo half shows the person at golden hour without any product.
