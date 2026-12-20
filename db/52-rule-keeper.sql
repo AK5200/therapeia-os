@@ -1,35 +1,47 @@
 -- Rule keeper (Dec 2026): every change note from the owner is judged once by the Revisions worker:
--- one-off fix / new standing rule / merge into an existing rule / replace one / blocked. Rules go live at once
--- (no 3-times counter, no approval step); every rule is visible in More → AI learning with an off switch.
+-- one-off fix / new standing rule / merge into an existing rule / replace one / blocked.
+-- Rules go live at once (no 3-times counter, no approval step), max 12 per step (words / images),
+-- and every rule is visible in More -> AI learning with an on/off switch.
+-- 'draft' = made by the replay of old notes; the pipeline only reads 'active', so drafts change nothing until switched on.
+
+alter table public.learned_rules drop constraint if exists learned_rules_status_check;
+alter table public.learned_rules add constraint learned_rules_status_check check (status in ('active','retired','draft'));
+drop index if exists public.learned_rules_one_active;          -- several rules per category are allowed now
+alter table public.learned_rules add column if not exists source_note text;   -- the owner's words that led to the rule
+alter table public.learned_rules add column if not exists why text;           -- the rule keeper's one-line reason
+alter table public.learned_rules add column if not exists replaced_by uuid;   -- set when merged into / replaced by a newer rule
+
 alter table public.post_revisions add column if not exists rule_judged_at timestamptz;
 alter table public.post_revisions add column if not exists rule_decision jsonb;
--- notes before today were handled by the old counter: do not re-judge them in the live branch
+-- old notes are judged by the replay (draft rules), never by the live branch
 update public.post_revisions set rule_judged_at = now() where rule_judged_at is null;
 
--- the two proposals waiting since 18 Dec are replaced by three cleaned-up rules
+-- the two proposals from the old 3-times counter are superseded by the rule keeper
 update public.approvals set status = 'rejected', decided_by = 'rule keeper', decided_at = now(),
-       note = 'Superseded: rewritten as clean rules by the rule keeper'
+       note = 'Superseded: the rule keeper now turns notes into rules directly'
  where kind = 'prompt_update' and status = 'pending';
 
-with c as (select id from public.clients where id = '3034c840-dfc2-4c85-b949-bc8d4fd69208'),
-ret as (
-  update public.learned_rules set status = 'retired', retired_at = now()
-   where client_id = (select id from c) and status = 'active' and category in ('image_product', 'headline_copy', 'format_structure')
-  returning id
-)
-insert into public.learned_rules (client_id, agent, category, rule_text, evidence, created_by)
-select (select id from c), v.agent, v.category, v.rule_text,
-       coalesce((select array_agg(r.id) from public.post_revisions r where r.note ilike any (v.pats)), '{}'), 'rule keeper (owner notes)'
-from (values
-  ('art_director', 'image_product',
-   'When a shilajit post shows a product, show the pre-dosed TRUBLK resin sachet (the matte rust-red square snap sachet from the reference photos) as the main product: it is the brand''s point of difference. Never a jar, loose resin or a generic pack.',
-   array['%sachet%', '%pre doze%', '%predose%']),
-  ('copywriter', 'headline_copy',
-   'On ashwagandha posts, the cover headline uses the word "Ashwagandha" as the hook, early in the line, and marks it as the accent word so it is styled differently.',
-   array['%ashwgandha%hook%', '%ashwagandha%hook%']),
-  ('copywriter', 'format_structure',
-   'Education carousels may end with one product reveal slide (just before the CTA): name the product and what is in it, structure/function wording only, no claims beyond the approved facts.',
-   array['%product reveal%'])
-) as v(agent, category, rule_text, pats);
+-- on/off switch for the OS (owners and admins). Turning on respects the 12-per-step limit.
+create or replace function public.os_set_rule(p_rule uuid, p_on boolean)
+returns public.learned_rules language plpgsql security definer set search_path = public as $$
+declare r public.learned_rules; who text := auth.email(); n int;
+begin
+  select * into r from public.learned_rules where id = p_rule for update;
+  if r.id is null then raise exception 'Not found'; end if;
+  if coalesce(public.os_role(r.client_id) in ('owner','admin'), false) is false then raise exception 'Only owners and admins can change rules'; end if;
+  if p_on then
+    select count(*) into n from public.learned_rules where client_id = r.client_id and agent = r.agent and status = 'active' and id <> r.id;
+    if n >= 12 then raise exception 'This step already has 12 rules. Turn one off first.'; end if;
+    update public.learned_rules set status = 'active', retired_at = null where id = p_rule returning * into r;
+  else
+    update public.learned_rules set status = 'retired', retired_at = now() where id = p_rule returning * into r;
+  end if;
+  insert into public.events (client_id, actor, type, ref_table, ref_id) values (r.client_id, who, case when p_on then 'rule.on' else 'rule.off' end, 'learned_rules', p_rule);
+  return r;
+end $$;
+revoke all on function public.os_set_rule(uuid, boolean) from public, anon;
+grant execute on function public.os_set_rule(uuid, boolean) to authenticated;
 
-select (select count(*) from public.learned_rules where status = 'active' and client_id = '3034c840-dfc2-4c85-b949-bc8d4fd69208') as active_rules;
+select 'rule keeper ready' as ok,
+       (select count(*) from public.post_revisions where rule_judged_at is not null) as notes_marked,
+       (select count(*) from public.approvals where kind = 'prompt_update' and status = 'pending') as pending_left;
