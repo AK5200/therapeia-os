@@ -350,3 +350,15 @@ details.more .btn.sm{width:100%; min-height:44px}
 .svc-num small{font-size:14px; font-weight:500; color:var(--muted)}
 .thumb.gone{display:inline-block; background:repeating-linear-gradient(45deg, var(--soft), var(--soft) 6px, transparent 6px, transparent 12px); border:1px solid var(--line)}
 form[data-svcbal]{align-items:flex-end} form[data-svcbal] .btn{align-self:flex-end}
+
+/* Like meter (Bad / Average / Good / Very good) under the decision buttons */
+.meter{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:10px}
+.meter .small{margin-right:4px}
+.meter button{font:inherit; font-size:13px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer; min-height:32px}
+.meter button:hover{color:var(--ink, inherit)}
+.meter button[aria-pressed="true"]{color:#fff; border-color:transparent}
+.meter .m1[aria-pressed="true"]{background:var(--coral)}
+.meter .m2[aria-pressed="true"]{background:var(--amber)}
+.meter .m3[aria-pressed="true"]{background:var(--leaf)}
+.meter .m4[aria-pressed="true"]{background:var(--forest, #0A2D28)}
+.meter button:focus-visible{outline:2px solid var(--leaf); outline-offset:2px}

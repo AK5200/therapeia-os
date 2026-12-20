@@ -158,6 +158,7 @@
           <button class="btn" type="button" data-do="changes" data-id="${p.id}">Changes</button>
           <button class="btn primary" type="button" data-do="approve" data-id="${p.id}">Approve</button>
         </div>
+        ${meter(p)}
       </article>`;
   }
 
@@ -475,6 +476,12 @@
     ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}`;
   const soon = r => soonBody(MODS.find(m => m.id === r));
 
+  // Like meter: Deep's 1-4 rating, separate from Approve / Changes / Reject. The AI learns from it.
+  const RATE = [[1, 'Bad'], [2, 'Average'], [3, 'Good'], [4, 'Very good']];
+  const meter = p => `<div class="meter" role="group" aria-label="How good is this post?"><span class="small muted">Rate it</span>${RATE.map(([n, l]) => `<button type="button" class="m${n}" data-rate="${n}" data-rid="${p.id}" aria-pressed="${p.rating === n}">${l}</button>`).join('')}</div>`;
+  const wireMeter = (root, after) => root.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
+    const p = S.posts.find(x => x.id === b.dataset.rid); if (!p) return; const n = +b.dataset.rate, v = p.rating === n ? null : n;
+    act(async () => { await S.db.ratePost(p.id, v); p.rating = v; }, v ? `Rated: ${RATE[v - 1][1]}. The AI learns from this.` : 'Rating cleared', after); });
   const insMsg = st => st === 'dismissed' ? 'Removed' : 'Added to the queue. The next content run turns it into a post for Approve.';
   // ---------- SHEET (post detail from anywhere) ----------
   function renderSheet() {
@@ -499,6 +506,7 @@
           ${checks(p)}
           ${noteBox(p)}
           ${p.status === 'in_review' ? `<a class="btn primary block" href="#review" data-close data-goto="${p.id}">Review this post</a>` : ''}
+          ${['scheduled', 'publishing', 'published', 'rejected'].includes(p.status) ? meter(p) : ''}
           ${approved && ['scheduled', 'published', 'failed'].includes(p.status) ? `<section class="panel"><h3>${manual() ? 'Post it' : 'Posting'}</h3>
               <p class="small muted">${manual() ? 'Save the images, copy the caption, post, then tick each platform.' : 'Blotato posts Instagram and TikTok at the scheduled time. YouTube is still posted by hand.'}</p>
               <div class="row-btns">${(p.ig_slides || []).map((u, i) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${(p.ig_slides || []).length > 1 ? 'Image ' + (i + 1) : 'Image'}</a>`).join('')}${(p.tt_slides || []).length ? `<a class="btn sm" href="${esc(p.tt_slides[0])}" target="_blank" rel="noopener">Tall version</a>` : ''}</div>
@@ -564,6 +572,7 @@
     v.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.postedFilter = b.dataset.filter; render(); });
     v.querySelectorAll('[data-cday]').forEach(b => b.onclick = () => { S.calDay = b.dataset.cday; render(); if (b.dataset.cone) openSheet(b.dataset.cone); });
     v.querySelectorAll('[data-cmon]').forEach(b => b.onclick = () => { const d = S.calMonth ? new Date(S.calMonth) : new Date(); d.setDate(1); d.setMonth(d.getMonth() + +b.dataset.cmon); S.calMonth = d.toISOString(); S.calDay = null; render(); });
+    wireMeter(v, () => { S.entered = (queue()[S.i] || {}).id; });
     v.querySelectorAll('[data-do]').forEach(b => b.onclick = () => {
       const id = b.dataset.id, d = b.dataset.do;
       const whenV = fromLocalInput(($('#f-when', v) || {}).value);
@@ -590,6 +599,7 @@
     carousels(root);
     root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', e => { if (b.dataset.goto) { const q = queue(); S.i = Math.max(0, q.findIndex(x => x.id === b.dataset.goto)); } closeSheet(); }));
     root.querySelectorAll('[data-spf]').forEach(b => b.onclick = () => { S.sheetPf = b.dataset.spf; renderSheet(); });
+    wireMeter(root);
     root.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy === 'ig' ? p.caption_instagram : b.dataset.copy === 'tt' ? p.caption_tiktok : ytTitle(p), $(b.dataset.copy === 'tt' ? '#s-tt' : '#s-ig', root)));
     root.querySelectorAll('[data-post]').forEach(b => b.onclick = () => { const k = b.dataset.post; const url = (($('#url-' + k, root) || {}).value || '').trim(); act(() => S.db.markPosted(p.id, k, true, url), 'Marked as posted'); });
     root.querySelectorAll('[data-unpost]').forEach(b => b.onclick = () => act(() => S.db.markPosted(p.id, b.dataset.unpost, false), 'Marked as not posted'));

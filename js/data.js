@@ -75,6 +75,7 @@
         return { ...p };
       },
       async retry(id) { const p = find(id); p.status = 'scheduled'; p.scheduled_for = new Date().toISOString(); return { ...p }; },
+      async ratePost(id, rating) { const p = find(id); p.rating = rating; p.rated_at = rating ? new Date().toISOString() : null; return rating; },
       async settings() { return { ...settings }; },
       async saveSettings(s) { settings = { ...settings, ...s }; return { ...settings }; },
       async competitors() { return []; },
@@ -126,6 +127,7 @@
       async decide(id, decision, note, when) { return ok(await sb.rpc('os_decide_post', { p_post: id, p_decision: decision, p_note: note || null, p_when: when || null })); },
       async updatePost(id, { ig, tt, when }) { return ok(await sb.rpc('os_update_post', { p_post: id, p_caption_ig: ig ?? null, p_caption_tt: tt ?? null, p_when: when || null })); },
       async retry(id) { return ok(await sb.rpc('os_retry_publish', { p_post: id })); },
+      async ratePost(id, rating) { return ok(await sb.rpc('os_rate_post', { p_post: id, p_rating: rating })); },
       async settings() { const r = ok(await sb.from('os_settings').select('*').eq('client_id', C.clientId).maybeSingle()); return { ...DEFAULT_SETTINGS, ...(r || {}) }; },
       async saveSettings(s) { return ok(await sb.rpc('os_save_settings', { p_client: C.clientId, p: s })); },
       async markPosted(id, platform, posted, url) { return ok(await sb.rpc('os_mark_posted', { p_post: id, p_platform: platform, p_posted: posted, p_url: url || null })); },
