@@ -22,11 +22,15 @@
       revisions: p.status === 'changes_requested' ? [{ revision: 1, note: 'Make the headline bigger and warmer light on her face.', status: 'running', scope: 'full', at: new Date(now - 36e5).toISOString() }] : null
     }));
     const learning = {
-      proposals: [{ id: 'demo-prop', title: 'New rule for image lighting', summary: 'Asked 3 times in the last 30 days', created_at: new Date(now - 2 * 36e5).toISOString(),
-        payload: { category: 'image_lighting', agent: 'art_director', rule_text: 'Light faces with warm, soft key light from the side; avoid flat or cold light on skin, especially on deeper skin tones.', times: 3,
-          notes: ['warmer light on her face', 'the lighting looks cold', 'more glow on the skin'] } }],
-      rules: [],
-      stats: [{ category: 'image_lighting', times: 3 }, { category: 'headline_copy', times: 2 }, { category: 'text_size_position', times: 1 }]
+      proposals: [],
+      rules: [
+        { id: 'r1', status: 'active', agent: 'art_director', category: 'image_product', rule_text: 'On shilajit posts, show the pre-dosed single snap sachet exactly as in the reference photos, never generic loose resin, a jar or a spoonful.', source_note: 'Lets show our sachet image here', created_at: new Date(now - 864e5).toISOString() },
+        { id: 'r2', status: 'active', agent: 'copywriter', category: 'tone_voice', rule_text: "Keep copy in plain English for a world audience. Don't use Hindi words such as 'Daadi'; use the English word instead.", source_note: 'The word "daadi" is irrelevant to world audience', created_at: new Date(now - 2 * 864e5).toISOString() },
+        { id: 'r3', status: 'retired', agent: 'art_director', category: 'image_lighting', rule_text: 'Use warm, soft side light on faces.', source_note: 'warmer light on her face', created_at: new Date(now - 9 * 864e5).toISOString() }],
+      notes: [
+        { note: 'Lets show our sachet image here', created_at: new Date(now - 864e5).toISOString(), rule_decision: { decision: 'merge', reason: 'Sharpened the sachet rule.' } },
+        { note: 'Last two radio buttons need check marks', created_at: new Date(now - 2 * 864e5).toISOString(), rule_decision: { decision: 'one_off', reason: 'A fix for this post only.' } }],
+      stats: [{ category: 'image_product', times: 3 }, { category: 'headline_copy', times: 2 }, { category: 'text_size_position', times: 1 }]
     };
     let settings = { ...DEFAULT_SETTINGS };
     const ago = h => new Date(now - h * 36e5).toISOString();
@@ -97,7 +101,11 @@
         const a = learning.proposals.splice(i, 1)[0];
         if (decision === 'approve') { learning.rules = learning.rules.filter(r => r.category !== a.payload.category); learning.rules.push({ id: 'r' + Date.now(), category: a.payload.category, agent: a.payload.agent, rule_text: text || a.payload.rule_text, created_at: new Date().toISOString() }); }
       },
-      async retireRule(id) { learning.rules = learning.rules.filter(r => r.id !== id); },
+      async setRule(id, on) {
+        const r = learning.rules.find(x => x.id === id); if (!r) throw new Error('Not found');
+        if (on && learning.rules.filter(x => x.status === 'active' && x.agent === r.agent).length >= 12) throw new Error('This step already has 12 rules. Turn one off first.');
+        r.status = on ? 'active' : 'retired';
+      },
       async services() {
         const t = new Date(Date.now() - 3 * 36e5).toISOString();
         return { stops: [], status: [
@@ -132,15 +140,16 @@
       async saveSettings(s) { return ok(await sb.rpc('os_save_settings', { p_client: C.clientId, p: s })); },
       async markPosted(id, platform, posted, url) { return ok(await sb.rpc('os_mark_posted', { p_post: id, p_platform: platform, p_posted: posted, p_url: url || null })); },
       async learning() {
-        const [proposals, rules, stats] = await Promise.all([
+        const [proposals, rules, stats, notes] = await Promise.all([
           sb.from('approvals').select('*').eq('client_id', C.clientId).eq('kind', 'prompt_update').eq('status', 'pending').order('created_at', { ascending: false }).then(ok),
-          sb.from('learned_rules').select('*').eq('client_id', C.clientId).eq('status', 'active').order('created_at', { ascending: false }).then(ok),
-          sb.from('v_os_learning').select('*').eq('client_id', C.clientId).order('times', { ascending: false }).then(ok)
+          sb.from('learned_rules').select('*').eq('client_id', C.clientId).in('status', ['active', 'retired']).is('replaced_by', null).order('created_at', { ascending: false }).limit(60).then(ok),
+          sb.from('v_os_learning').select('*').eq('client_id', C.clientId).order('times', { ascending: false }).then(ok),
+          sb.from('post_revisions').select('note, created_at, rule_decision').eq('client_id', C.clientId).not('rule_decision', 'is', null).order('created_at', { ascending: false }).limit(10).then(ok)
         ]);
-        return { proposals, rules, stats };
+        return { proposals, rules, stats, notes: notes.filter(n => n.rule_decision && n.rule_decision.mode !== 'draft') };
       },
       async decideApproval(id, decision, text) { return ok(await sb.rpc('os_decide_approval', { p_approval: id, p_decision: decision, p_text: text || null })); },
-      async retireRule(id) { return ok(await sb.rpc('os_retire_rule', { p_rule: id })); },
+      async setRule(id, on) { return ok(await sb.rpc('os_set_rule', { p_rule: id, p_on: on })); },
       async insights(origins) {
         const since = d => new Date(Date.now() - d * 864e5).toISOString();
         const rows = ok(await sb.from('insights').select('*').eq('client_id', C.clientId).in('origin', origins).order('created_at', { ascending: false }).limit(200))

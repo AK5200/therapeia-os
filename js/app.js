@@ -220,7 +220,7 @@
     const bad = svcAlerts();
     return `<section class="sec"><h2>Content</h2><ul class="list">
         ${item('credits', 'Accounts & credits', 'kie.ai credits, Anthropic balance, Supabase space', bad.length ? `<span class="pill ${bad.some(a => a.level === 'out') ? 'bad' : 'warn'}">${bad.length} need${bad.length > 1 ? '' : 's'} attention</span>` : '<span class="pill ok">OK</span>')}
-        ${item('learning', 'AI learning', 'Rules the AI learned from your notes', S.learnPending ? `<span class="pill warn">${S.learnPending} to review</span>` : '')}
+        ${item('learning', 'AI learning', 'Rules the AI learned from your notes, with on/off', S.learnPending ? `<span class="pill warn">${S.learnPending} to review</span>` : '')}
         ${item('setup', 'Posting settings', 'Auto-posting, times and platforms')}
         ${item('analytics', 'Analytics', 'How posts perform')}
       </ul></section>
@@ -273,11 +273,17 @@
     S.learnPending = L.proposals.length;
     const label = c => String(c).replace(/_/g, ' ').replace(/^./, m => m.toUpperCase());
     const max = Math.max(1, ...L.stats.map(x => +x.times));
-    return `<p class="lead">Every "Changes" note is read by a small AI model, logged, and sent back through the full pipeline with all compliance rules. When you ask for the same thing 3 times in 30 days, the AI suggests a rule. Nothing changes until you save it.</p>
-      ${L.proposals.map(a => `<section class="panel"><h3>${esc(a.title)}</h3><p class="small muted">${esc(a.summary || '')}. You wrote: ${(a.payload.notes || []).slice(0, 3).map(n => `“${esc(n)}”`).join(', ')}</p>
-        <div class="field"><label for="rt-${a.id}">Rule for the ${a.payload.agent === 'art_director' ? 'images' : 'words'}</label><textarea id="rt-${a.id}" rows="3">${esc(a.payload.rule_text)}</textarea></div>
-        <div class="row-btns"><button class="btn primary" type="button" data-rule="${a.id}" data-d="approve">Save rule</button><button class="btn quiet" type="button" data-rule="${a.id}" data-d="reject">Dismiss</button></div></section>`).join('')}
-      <section class="sec"><h2>Rules the AI follows</h2>${L.rules.length ? `<ul class="list">${L.rules.map(r => `<li class="rowlink"><span class="rt"><b style="white-space:normal">${esc(r.rule_text)}</b><small>${label(r.category)} · since ${fmt(r.created_at, { month: 'short', day: 'numeric' })}</small></span><button class="btn sm quiet danger" type="button" data-retire="${r.id}">Turn off</button></li>`).join('')}</ul>` : '<p class="lead small">No rules yet.</p>'}</section>
+    const day = d => fmt(d, { month: 'short', day: 'numeric' });
+    const DID = { new: 'Saved as a new rule', merge: 'Added to a rule', replace: 'Replaced a rule', one_off: 'Fixed on that post only', blocked: 'Not possible (compliance)', error: 'Could not be read' };
+    const step = (agent, name) => {
+      const on = L.rules.filter(r => r.agent === agent && r.status === 'active'), off = L.rules.filter(r => r.agent === agent && r.status !== 'active').slice(0, 5);
+      const row = r => `<li class="rowlink"><span class="rt"><b style="white-space:normal">${esc(r.rule_text)}</b><small>${esc(label(r.category))} · ${r.status === 'active' ? 'since' : 'off since'} ${day(r.status === 'active' ? r.created_at : (r.retired_at || r.created_at))}${r.source_note ? ` · from your note “${esc(String(r.source_note).slice(0, 90))}”` : ''}</small></span>${r.status === 'active' ? `<button class="btn sm quiet danger" type="button" data-rule-off="${r.id}">Turn off</button>` : `<button class="btn sm quiet" type="button" data-rule-on="${r.id}">Turn on</button>`}</li>`;
+      return `<section class="sec"><h2>${name} <small class="muted">${on.length} of 12</small></h2>${on.length ? `<ul class="list">${on.map(row).join('')}</ul>` : '<p class="lead small">No rules yet.</p>'}${off.length ? `<details><summary class="small muted">Turned off (${off.length})</summary><ul class="list">${off.map(row).join('')}</ul></details>` : ''}</section>`;
+    };
+    return `<p class="lead">Every "Changes" note fixes that post, and the AI also decides if it should change every future post. If it should, the rule is saved here and used from the next post. Turn any rule off at any time.</p>
+      ${step('copywriter', 'Rules for the words')}
+      ${step('art_director', 'Rules for the images')}
+      <section class="sec"><h2>Your recent notes</h2>${L.notes && L.notes.length ? `<ul class="list">${L.notes.map(n => `<li class="rowlink"><span class="rt"><b style="white-space:normal">“${esc(String(n.note).slice(0, 140))}”</b><small>${day(n.created_at)} · ${esc(DID[n.rule_decision.decision] || 'Read')}${n.rule_decision.reason ? ` · ${esc(n.rule_decision.reason)}` : ''}</small></span></li>`).join('')}</ul>` : '<p class="lead small">Nothing yet. Notes you send with "Changes" show here.</p>'}</section>
       <section class="sec"><h2>What you ask for most</h2>${L.stats.length ? `<ul class="bars">${L.stats.map(x => `<li><span>${esc(label(x.category))}</span><i style="--w:${Math.round(100 * x.times / max)}%"></i><b>${x.times}</b></li>`).join('')}</ul>` : '<p class="lead small">Nothing yet. Every change request is counted here.</p>'}</section>`;
   }
 
@@ -583,7 +589,8 @@
       if (d === 'captions') return act(() => S.db.updatePost(id, { ig: $('#f-ig', v).value, tt: $('#f-tt', v).value }), 'Captions saved', () => { S.entered = id; });
     });
     v.querySelectorAll('[data-rule]').forEach(b => b.onclick = () => { const id = b.dataset.rule, d = b.dataset.d; const t = (($('#rt-' + id, v) || {}).value || '').trim(); act(() => S.db.decideApproval(id, d, t), d === 'approve' ? 'Rule saved. The AI follows it from the next post.' : 'Suggestion dismissed'); });
-    v.querySelectorAll('[data-retire]').forEach(b => b.onclick = () => act(() => S.db.retireRule(b.dataset.retire), 'Rule turned off'));
+    v.querySelectorAll('[data-rule-off]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOff, false), 'Rule turned off'));
+    v.querySelectorAll('[data-rule-on]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOn, true), 'Rule turned on. The AI follows it from the next post.'));
     const so = $('#signout', v); if (so) so.onclick = async () => { await S.db.signOut(); location.reload(); };
     const f = $('#setform', v);
     if (f) f.onsubmit = e => {
