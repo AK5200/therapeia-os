@@ -295,7 +295,7 @@
     if (!L.length) return `<div class="empty"><h3>No scripts yet</h3><p>Each week the AI proposes 6 video ideas here. You approve the ideas, then the full scripts are written for your creator.</p></div>`;
     const KIND = { reach: ['Reach', 'info'], trust: ['Trust', 'ok'], product: ['Product', 'warn'] };
     const ST = { idea: ['Needs your OK', 'warn'], approved: ['Script being written', ''], ready: ['Ready to film', 'ok'], filmed: ['Filmed', 'info'], posted: ['Posted', 'ok'], rejected: ['Rejected', 'bad'] };
-    const FMT = { A: 'Invisible load', B: 'Why does this happen', C: 'One tiny fix', D: 'Do it with me', E: 'I tried it for N days' };
+    const FMT = { A: 'Invisible load', B: 'Why does this happen', C: 'One tiny fix', D: 'Do it with me', E: 'I tried it for N days', F: 'Slow POV montage' };
     const weeks = [...new Set(L.map(x => x.week_start))];
     const card = x => {
       const open = S.scriptOpen === x.id, full = (x.shots || []).length > 0;
