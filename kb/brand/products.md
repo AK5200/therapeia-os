@@ -37,7 +37,7 @@ signature ingredient: dark mountain rock and copper
 ## product.trublk-shilajit-resin-sachets: TRUBLK Shilajit Resin Sachets
 for: brain, art, image, design_critic | edit: locked
 
-look: a single square snap sachet with rounded corners in matte rust-red, the white therapeia zoi logo near the top, a wooden bowl of black resin with green leaves in front of orange mountain peaks in the middle, and a cream label band reading SHILAJIT RESIN below it
+look: a single square snap sachet (never silver foil, never a stick pack) with rounded corners in matte rust-red, the white therapeia zoi logo near the top, a wooden bowl of black resin with green leaves in front of orange mountain peaks in the middle, and a cream label band reading SHILAJIT RESIN below it
 refs: DSC00581-1.png, DSC00577-1.png
 colour field: deep forest green and sand
 signature ingredient: black resin, dark mountain rock
