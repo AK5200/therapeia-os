@@ -76,3 +76,33 @@ Targets for the first 4 weeks (starting point in brackets):
 - Sends per view above 0.5% (0 to 0.07%)
 - At least one video above 10K views (best so far 1.7K)
 Rules: a format that beats target twice is doubled the next week. A format that misses twice is dropped. A winning opening line is reused as a template. Results are judged at 7 days after posting.
+
+## vid.info: Info slots (news and facts inside winning formats)
+for: scripts | edit: owner
+
+A winning reference gives us the format; our info bank gives the content. When a reference has an "info slot" (a moment where the creator shares a fact, a headline or a surprising finding), we keep the format and swap in our own info.
+Where the info comes from, in this order:
+1. The approved facts library (verified, always safe).
+2. News items from the last 14 days that Deep saved as info, or that passed the news gate, after the claim is checked against a second trusted source.
+3. Our own winning topics.
+Rules: structure/function wording only, no disease claims; no news about other brands or products; the source goes in the caption ("via [outlet]"); each fact is used once per 30 days; a news risk alert blocks any script on that topic.
+
+## vid.scan: What the weekly reference scan searches
+for: scripts | edit: owner
+
+Instagram keyword searches (reels), changed as we learn what works:
+- tired mom
+- mom burnout
+- mental load
+- cortisol tips
+- nervous system reset
+- night routine
+- morning routine
+- supplement routine
+- what i take daily
+- sleep tips
+- slow living
+- ashwagandha
+- shilajit
+Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
+Platform: Instagram first. YouTube Shorts and TikTok are added once the Instagram scan is proven.
