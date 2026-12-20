@@ -26,6 +26,7 @@ a{color:var(--leaf);font-weight:600;overflow-wrap:anywhere}
 .hooks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .hooks li{display:flex;gap:10px;padding:12px;background:var(--soft);border-radius:12px;font-weight:600}
 .hooks b{color:var(--leaf)}
+.alt{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .shot{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .shot:first-of-type{border-top:0;padding-top:0}
 .shot .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--leaf)}
@@ -61,7 +62,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <header><div class="brand">${esc(x.brand || '')} · video script</div><h1>${esc(x.title)}</h1></header>
     <ul class="facts">${x.length_sec ? `<li>${x.length_sec} seconds</li>` : ''}${x.film_minutes ? `<li>About ${x.film_minutes} min to film</li>` : ''}<li>Vertical 9:16</li><li>${x.kind === 'reach' ? 'No product in this one' : 'Product appears after second 5'}</li></ul>
     ${x.reference_url ? `<section class="card"><h2>Watch this first</h2><p><a href="${esc(x.reference_url)}" target="_blank" rel="noopener">${esc(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a></p>${x.reference_note ? `<p>${esc(x.reference_note)}</p>` : ''}</section>` : ''}
-    <section class="card"><h2>Film all ${(x.hooks || []).length} openings (2 seconds each)</h2><ol class="hooks">${(x.hooks || []).map((h, i) => `<li><b>${i + 1}</b><span>${esc(h)}</span></li>`).join('')}</ol></section>
+    ${(() => { const hk = x.hooks || []; if (!hk.length) return ''; const spoken = (x.shots || []).some(r => r.vo && !/^\(?(none|silence)\)?$/i.test(String(r.vo).trim()));
+      return `<section class="card"><h2>${spoken ? 'Say this first' : 'Opening text (added in the edit)'}</h2><ol class="hooks"><li><b>Use</b><span>${esc(hk[0])}</span></li></ol>${hk.length > 1 ? `<p style="margin-top:12px;color:var(--muted);font-size:14px">${spoken ? 'Also film these two openings (2 seconds each), so we can swap if the first one doesn\'t work:' : 'Backup lines, in case we repost with a different opening. No extra filming needed:'}</p><ul class="alt">${hk.slice(1).map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</section>`; })()}
     <section class="card"><h2>Shot by shot</h2>${(x.shots || []).map(s => `<div class="shot"><div class="t">${esc(s.t)}</div><div><div class="do">${esc(s.action)}</div><small><b>On screen:</b> ${esc(s.text)}</small><small><b>Voice:</b> ${esc(s.vo)}</small></div></div>`).join('')}</section>
     ${meta.length ? `<section class="card"><h2>Details</h2><dl>${meta.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></section>` : ''}
     <ul class="rules"><li>Send the raw clips for all openings, plus one full take.</li><li>Text on screen in big, high-contrast letters from the first frame.</li><li>If a line feels like an ad when you say it, say it the way you would to a friend.</li></ul>

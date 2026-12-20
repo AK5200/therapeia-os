@@ -376,3 +376,4 @@ form[data-svcbal]{align-items:flex-end} form[data-svcbal] .btn{align-self:flex-e
 .kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; font-size:14px}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
 .row-actions{display:flex; flex-wrap:wrap; gap:8px}
+.hooks.alt li{background:none; border:1px solid var(--line); font-weight:500}
