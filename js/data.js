@@ -32,6 +32,12 @@
         { note: 'Last two radio buttons need check marks', created_at: new Date(now - 2 * 864e5).toISOString(), rule_decision: { decision: 'one_off', reason: 'A fix for this post only.' } }],
       stats: [{ category: 'image_product', times: 3 }, { category: 'headline_copy', times: 2 }, { category: 'text_size_position', times: 1 }]
     };
+    const scripts = [
+      { id: 's1', week_start: '2026-12-21', slot: 1, kind: 'reach', format: 'A', title: "Nobody asks if she's okay", why: 'Outlier format: a 27-second video on a 679-subscriber channel reached 418K views with this shape.', reference_url: 'https://www.youtube.com/shorts/_d26Ew1en0U', reference_note: 'Copy the calm pace and the everyday actions in seconds 0 to 10. Do not copy the words.',
+        hooks: ["Nobody asks the one holding it all together if she's okay.", "You're not lazy. You've been 'on' since 6am.", "Moms don't get loud when they're tired. They get quiet."],
+        shots: [{ t: '0-2s', action: 'Folding laundry, not looking at camera', text: '(opening line)', vo: '(opening line)' }, { t: '2-5s', action: 'Wiping the counter', text: 'Remembered the appointment', vo: 'She remembered the appointment.' }, { t: '5-8s', action: 'Picking a shoe off the floor', text: 'Found the other shoe', vo: 'Found the other shoe.' }, { t: '8-11s', action: 'Putting a mug in the microwave', text: 'Reheated this twice', vo: 'Reheated the same coffee twice.' }, { t: '11-15s', action: 'Sit on the sofa edge, breathe out, look at camera', text: "Still feels like it wasn't enough", vo: "And still went to bed feeling like she didn't do enough." }, { t: '15-18s', action: 'Hold the look', text: 'Send this to her.', vo: '(silence)' }],
+        length_sec: 18, film_minutes: 10, props: 'Laundry, a mug, one shoe', sound: 'Soft music, low', voice_note: 'Slow and quiet. Record the voice after filming.', caption: 'For the one who holds it all together. Send it to her.', tags: '#momlife #tiredmom #mentalload', status: 'ready', share_token: 'demo-token' },
+      { id: 's2', week_start: '2026-12-21', slot: 2, kind: 'reach', format: 'B', title: 'Why you wake up at 3am', why: 'Own winner: your "10pm energy" video is your second best. Outliers on this question reach 19K from a 3K channel.', reference_url: 'https://www.youtube.com/shorts/8nSgUoniSRM', reference_note: '', hooks: ['Why you wake up at 3am (it is not random).'], shots: [], length_sec: 20, status: 'idea', share_token: 'demo-2' }];
     let settings = { ...DEFAULT_SETTINGS };
     const ago = h => new Date(now - h * 36e5).toISOString();
     const demoIns = [
@@ -101,6 +107,9 @@
         const a = learning.proposals.splice(i, 1)[0];
         if (decision === 'approve') { learning.rules = learning.rules.filter(r => r.category !== a.payload.category); learning.rules.push({ id: 'r' + Date.now(), category: a.payload.category, agent: a.payload.agent, rule_text: text || a.payload.rule_text, created_at: new Date().toISOString() }); }
       },
+      async scripts() { return JSON.parse(JSON.stringify(scripts)); },
+      async scriptDecide(id, ok, note) { const x = scripts.find(v => v.id === id); x.status = ok ? 'approved' : 'rejected'; x.review_note = note || null; },
+      async scriptMark(id, status, url) { const x = scripts.find(v => v.id === id); x.status = status; if (url) x.post_url = url; },
       async setRule(id, on) {
         const r = learning.rules.find(x => x.id === id); if (!r) throw new Error('Not found');
         if (on && learning.rules.filter(x => x.status === 'active' && x.agent === r.agent).length >= 12) throw new Error('This step already has 12 rules. Turn one off first.');
@@ -150,6 +159,9 @@
       },
       async decideApproval(id, decision, text) { return ok(await sb.rpc('os_decide_approval', { p_approval: id, p_decision: decision, p_text: text || null })); },
       async setRule(id, on) { return ok(await sb.rpc('os_set_rule', { p_rule: id, p_on: on })); },
+      async scripts() { const from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10); return ok(await sb.from('video_scripts').select('*').eq('client_id', C.clientId).gte('week_start', from).order('week_start', { ascending: false }).order('slot')); },
+      async scriptDecide(id, okv, note) { return ok(await sb.rpc('os_script_decide', { p_id: id, p_ok: okv, p_note: note || null })); },
+      async scriptMark(id, status, url) { return ok(await sb.rpc('os_script_mark', { p_id: id, p_status: status, p_url: url || null })); },
       async insights(origins) {
         const since = d => new Date(Date.now() - d * 864e5).toISOString();
         const rows = ok(await sb.from('insights').select('*').eq('client_id', C.clientId).in('origin', origins).order('created_at', { ascending: false }).limit(200))

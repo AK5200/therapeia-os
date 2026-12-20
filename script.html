@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Video script</title>
+<link rel="icon" href="demo/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4EFE3;--surface:#FFFDFA;--ink:#0A2D28;--muted:#5B6B62;--line:#DDD8C8;--leaf:#07803B;--soft:#EDEAE0;--gold:#FAC228}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.brand{font-size:14px;color:var(--muted);font-weight:600}
+h1{font:600 30px/1.15 Fraunces,Georgia,serif;margin:2px 0 0;text-wrap:balance}
+h2{font-size:15px;margin:0 0 8px;color:var(--leaf);font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card p{margin:0}
+a{color:var(--leaf);font-weight:600;overflow-wrap:anywhere}
+.hooks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hooks li{display:flex;gap:10px;padding:12px;background:var(--soft);border-radius:12px;font-weight:600}
+.hooks b{color:var(--leaf)}
+.shot{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.shot:first-of-type{border-top:0;padding-top:0}
+.shot .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--leaf)}
+.shot .do{font-weight:600}
+.shot small{display:block;color:var(--muted);font-size:14px}
+.shot small b{color:var(--ink);font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+dt{color:var(--muted)} dd{margin:0}
+.rules{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{text-align:center;padding:48px 0;color:var(--muted)}
+@media print{body{background:#fff;padding:0;font-size:12.5px}.noprint{display:none}.card{border-color:#ccc;break-inside:avoid;padding:12px}h1{font-size:24px}main{gap:12px;max-width:none}}
+</style>
+</head>
+<body>
+<main id="m"><p class="msg">Loading your script…</p></main>
+<script>
+(async () => {
+  const U = 'https://weshvnbovvzucjxymllc.supabase.co/rest/v1/rpc/script_for_creator', K = 'sb_publishable_LanJWQb6UUfBApA_3sURaQ_NgsbXzM9';
+  const m = document.getElementById('m'), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const t = new URLSearchParams(location.search).get('t');
+  let x = null;
+  try {
+    if (!/^[0-9a-f-]{36}$/i.test(t || '')) throw new Error('bad link');
+    const r = await fetch(U, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: t }) });
+    x = r.ok ? await r.json() : null;
+  } catch (e) {}
+  if (!x || !x.title) { m.innerHTML = '<p class="msg">This script link is not active. Ask for a new link.</p>'; return; }
+  document.title = x.title + ' · video script';
+  const meta = [['Props', x.props], ['Sound', x.sound], ['Voice', x.voice_note], ['Caption', x.caption], ['Tags', x.tags]].filter(r => r[1]);
+  m.innerHTML = `
+    <header><div class="brand">${esc(x.brand || '')} · video script</div><h1>${esc(x.title)}</h1></header>
+    <ul class="facts">${x.length_sec ? `<li>${x.length_sec} seconds</li>` : ''}${x.film_minutes ? `<li>About ${x.film_minutes} min to film</li>` : ''}<li>Vertical 9:16</li><li>${x.kind === 'reach' ? 'No product in this one' : 'Product appears after second 5'}</li></ul>
+    ${x.reference_url ? `<section class="card"><h2>Watch this first</h2><p><a href="${esc(x.reference_url)}" target="_blank" rel="noopener">${esc(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a></p>${x.reference_note ? `<p>${esc(x.reference_note)}</p>` : ''}</section>` : ''}
+    <section class="card"><h2>Film all ${(x.hooks || []).length} openings (2 seconds each)</h2><ol class="hooks">${(x.hooks || []).map((h, i) => `<li><b>${i + 1}</b><span>${esc(h)}</span></li>`).join('')}</ol></section>
+    <section class="card"><h2>Shot by shot</h2>${(x.shots || []).map(s => `<div class="shot"><div class="t">${esc(s.t)}</div><div><div class="do">${esc(s.action)}</div><small><b>On screen:</b> ${esc(s.text)}</small><small><b>Voice:</b> ${esc(s.vo)}</small></div></div>`).join('')}</section>
+    ${meta.length ? `<section class="card"><h2>Details</h2><dl>${meta.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></section>` : ''}
+    <ul class="rules"><li>Send the raw clips for all openings, plus one full take.</li><li>Text on screen in big, high-contrast letters from the first frame.</li><li>If a line feels like an ad when you say it, say it the way you would to a friend.</li></ul>
+    <p class="noprint"><button type="button" onclick="window.print()">Save as PDF</button></p>`;
+})();
+</script>
+</body>
+</html>

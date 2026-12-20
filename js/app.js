@@ -17,6 +17,7 @@
     posted: '<path d="M5 12.5 10 17l9-10"/>',
     news: '<path d="M5 5h11v14H7a2 2 0 0 1-2-2z"/><path d="M16 9h3v8a2 2 0 0 1-2 2M8.5 9h4M8.5 12.5h4M8.5 16h2"/>',
     competitors: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/>',
+    scripts: '<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>',
     more: '<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
     prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', chev: '<path d="M9 6l6 6-6 6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
@@ -56,7 +57,7 @@
 
   // ---------- routes ----------
   // tabs + sub pages (sub pages live under More and show a back arrow)
-  const TABS = [['today', 'Today'], ['review', 'Approve'], ['plan', 'Plan'], ['news', 'News'], ['competitors', 'Rivals'], ['more', 'More']];
+  const TABS = [['today', 'Today'], ['review', 'Approve'], ['plan', 'Plan'], ['news', 'News'], ['competitors', 'Rivals'], ['scripts', 'Scripts'], ['more', 'More']];
   const SUB = { credits: 'Accounts & credits', learning: 'AI learning', setup: 'Posting settings', analytics: 'Analytics', creators: 'Creator outreach', store: 'Store & funnel', customers: 'Customer success' };
   const route = () => { let h = (location.hash || '#today').slice(1); if (h === 'research') h = 'news'; if (h === 'posted') { S.postedFilter = 'posted'; h = 'plan'; } return TABS.some(t => t[0] === h) || SUB[h] ? h : 'today'; };
   const tabOf = r => SUB[r] ? 'more' : r;
@@ -70,17 +71,17 @@
         return `<a class="tab" href="#${k}" ${tabOf(r) === k ? 'aria-current="page"' : ''}>${ic(k)}<span>${l}</span>${n ? `<span class="dot">${n}</span>` : ''}</a>`;
       }).join('')
       + (C.credit === false ? '' : `<a class="credit" href="https://saltpilot.com" target="_blank" rel="noopener">Powered by <b>Saltpilot</b></a>`);
-    $('#title').textContent = SUB[r] || ({ today: C.brand.name, review: 'Approve', plan: 'Plan', news: 'News', competitors: 'Competitors', more: 'More' })[r];
+    $('#title').textContent = SUB[r] || ({ today: C.brand.name, review: 'Approve', plan: 'Plan', news: 'News', competitors: 'Competitors', scripts: 'Video scripts', more: 'More' })[r];
     $('#back').hidden = !SUB[r]; $('#brandmark').hidden = !!SUB[r] || r !== 'today';
     document.title = `${SUB[r] || TABS.find(t => t[0] === r)[1]} · ${C.brand.name}`;
-    $('#view').classList.toggle('wide', r === 'plan' || r === 'competitors' || r === 'news');
+    $('#view').classList.toggle('wide', r === 'plan' || r === 'competitors' || r === 'news' || r === 'scripts');
   }
 
   function render() {
     const r = route();
     renderChrome(r);
     const v = $('#view');
-    const out = ({ today: todayPlus, review, plan, more, credits, learning, setup, analytics, competitors, news: research, creators: soon, store: soon, customers: soon })[r](r);
+    const out = ({ today: todayPlus, review, plan, more, scripts, credits, learning, setup, analytics, competitors, news: research, creators: soon, store: soon, customers: soon })[r](r);
     const done = h => { v.innerHTML = h; wire(v); renderSheet(); };
     if (out && out.then) out.then(done); else done(out);
   }
@@ -285,6 +286,30 @@
       ${step('art_director', 'Rules for the images')}
       <section class="sec"><h2>Your recent notes</h2>${L.notes && L.notes.length ? `<ul class="list">${L.notes.map(n => `<li class="rowlink"><span class="rt"><b style="white-space:normal">“${esc(String(n.note).slice(0, 140))}”</b><small>${day(n.created_at)} · ${esc(DID[n.rule_decision.decision] || 'Read')}${n.rule_decision.reason ? ` · ${esc(n.rule_decision.reason)}` : ''}</small></span></li>`).join('')}</ul>` : '<p class="lead small">Nothing yet. Notes you send with "Changes" show here.</p>'}</section>
       <section class="sec"><h2>What you ask for most</h2>${L.stats.length ? `<ul class="bars">${L.stats.map(x => `<li><span>${esc(label(x.category))}</span><i style="--w:${Math.round(100 * x.times / max)}%"></i><b>${x.times}</b></li>`).join('')}</ul>` : '<p class="lead small">Nothing yet. Every change request is counted here.</p>'}</section>`;
+  }
+
+  // ---------- VIDEO SCRIPTS (UGC creator) ----------
+  const scriptUrl = x => new URL('script.html?t=' + encodeURIComponent(x.share_token), location.href).href;
+  async function scripts() {
+    let L; try { L = await S.db.scripts(); } catch (e) { return `<div class="empty"><h3>Could not load</h3><p>${esc(e.message)}</p></div>`; }
+    if (!L.length) return `<div class="empty"><h3>No scripts yet</h3><p>Each week the AI proposes 6 video ideas here. You approve the ideas, then the full scripts are written for your creator.</p></div>`;
+    const KIND = { reach: ['Reach', 'info'], trust: ['Trust', 'ok'], product: ['Product', 'warn'] };
+    const ST = { idea: ['Needs your OK', 'warn'], approved: ['Script being written', ''], ready: ['Ready to film', 'ok'], filmed: ['Filmed', 'info'], posted: ['Posted', 'ok'], rejected: ['Rejected', 'bad'] };
+    const FMT = { A: 'Invisible load', B: 'Why does this happen', C: 'One tiny fix', D: 'Do it with me', E: 'I tried it for N days' };
+    const weeks = [...new Set(L.map(x => x.week_start))];
+    const card = x => {
+      const open = S.scriptOpen === x.id, full = (x.shots || []).length > 0;
+      const head = `<button class="rowlink" type="button" data-script="${x.id}" aria-expanded="${open}"><span class="rt"><b style="white-space:normal">${esc(x.title)}</b><small>${esc(FMT[x.format] || 'Video')}${x.length_sec ? ` · ${x.length_sec}s` : ''}${x.film_minutes ? ` · ${x.film_minutes} min to film` : ''}</small></span><span class="pill ${KIND[x.kind][1]}">${KIND[x.kind][0]}</span><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></button>`;
+      if (!open) return `<li>${head}</li>`;
+      const hooks = (x.hooks || []).map((h, i) => `<li><b>${i + 1}.</b> ${esc(h)}</li>`).join('');
+      const shots = full ? `<div class="scroll-x"><table class="shots"><thead><tr><th>Time</th><th>What she does</th><th>Text on screen</th><th>Voiceover</th></tr></thead><tbody>${x.shots.map(r => `<tr><td>${esc(r.t)}</td><td>${esc(r.action)}</td><td>${esc(r.text)}</td><td>${esc(r.vo)}</td></tr>`).join('')}</tbody></table></div>` : '';
+      const meta = full ? `<dl class="kv">${[['Props', x.props], ['Sound', x.sound], ['Voice', x.voice_note], ['Caption', x.caption], ['Tags', x.tags]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : '';
+      const acts = x.status === 'idea' ? `<div class="row-actions"><button class="btn primary sm" type="button" data-script-ok="${x.id}">Approve idea</button><button class="btn sm quiet danger" type="button" data-script-no="${x.id}">Reject</button></div><p class="lead small">Approve the idea first. The full script is written only after that, so nothing gets rewritten later.</p>`
+        : ['ready', 'filmed', 'posted'].includes(x.status) ? `<div class="row-actions"><button class="btn primary sm" type="button" data-script-copy="${esc(scriptUrl(x))}">Copy creator link</button><a class="btn sm" href="${esc(scriptUrl(x))}" target="_blank" rel="noopener">Open / save PDF</a>${x.status === 'ready' ? `<button class="btn sm quiet" type="button" data-script-mark="${x.id}" data-to="filmed">Mark filmed</button>` : x.status === 'filmed' ? `<button class="btn sm quiet" type="button" data-script-mark="${x.id}" data-to="posted">Mark posted</button>` : ''}</div>` : '';
+      return `<li>${head}<div class="script-body">${x.why ? `<p class="lead small"><b>Why this video:</b> ${esc(x.why)}</p>` : ''}${x.reference_url ? `<p class="small"><b>Reference:</b> <a href="${esc(x.reference_url)}" target="_blank" rel="noopener">${esc(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a>${x.reference_note ? ` · ${esc(x.reference_note)}` : ''}</p>` : ''}${hooks ? `<p class="small"><b>${full ? 'Openings to film (all three)' : 'Opening line'}:</b></p><ol class="hooks">${hooks}</ol>` : ''}${shots}${meta}${x.review_note ? `<p class="small muted">Note: ${esc(x.review_note)}</p>` : ''}${acts}</div></li>`;
+    };
+    return `<p class="lead">Six short videos a week for your creator: four for reach, one for trust, one for product. You approve the ideas; she gets a link she can film from.</p>`
+      + weeks.map(w => { const items = L.filter(x => x.week_start === w); return `<section class="sec"><h2>Week of ${fmt(w + 'T12:00:00', { month: 'short', day: 'numeric' })} <small class="muted">${items.filter(x => x.status !== 'rejected').length} videos</small></h2><ul class="list">${items.map(card).join('')}</ul></section>`; }).join('');
   }
 
   // ---------- SETTINGS ----------
@@ -589,6 +614,11 @@
       if (d === 'captions') return act(() => S.db.updatePost(id, { ig: $('#f-ig', v).value, tt: $('#f-tt', v).value }), 'Captions saved', () => { S.entered = id; });
     });
     v.querySelectorAll('[data-rule]').forEach(b => b.onclick = () => { const id = b.dataset.rule, d = b.dataset.d; const t = (($('#rt-' + id, v) || {}).value || '').trim(); act(() => S.db.decideApproval(id, d, t), d === 'approve' ? 'Rule saved. The AI follows it from the next post.' : 'Suggestion dismissed'); });
+    v.querySelectorAll('[data-script]').forEach(b => b.onclick = () => { S.scriptOpen = S.scriptOpen === b.dataset.script ? null : b.dataset.script; render(); });
+    v.querySelectorAll('[data-script-ok]').forEach(b => b.onclick = () => act(() => S.db.scriptDecide(b.dataset.scriptOk, true), 'Idea approved. The script will be written next.'));
+    v.querySelectorAll('[data-script-no]').forEach(b => b.onclick = () => act(() => S.db.scriptDecide(b.dataset.scriptNo, false), 'Idea rejected'));
+    v.querySelectorAll('[data-script-mark]').forEach(b => b.onclick = () => act(() => S.db.scriptMark(b.dataset.scriptMark, b.dataset.to), b.dataset.to === 'filmed' ? 'Marked as filmed' : 'Marked as posted'));
+    v.querySelectorAll('[data-script-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.scriptCopy); toast('Link copied. Send it to your creator.'); } catch (e) { toast(b.dataset.scriptCopy); } });
     v.querySelectorAll('[data-rule-off]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOff, false), 'Rule turned off'));
     v.querySelectorAll('[data-rule-on]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOn, true), 'Rule turned on. The AI follows it from the next post.'));
     const so = $('#signout', v); if (so) so.onclick = async () => { await S.db.signOut(); location.reload(); };
