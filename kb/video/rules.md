@@ -12,7 +12,7 @@ Every video is about her day and how she feels, not about the ingredient. She sh
 for: scripts | edit: owner
 
 - 4 reach videos: no product pitch. Relatable moment, "why does this happen", one tiny fix, slow POV, do it with me.
-- 1 trust video: an honest answer, a routine, or "what I take and when". Ends with a comment-word offer ("Comment SLEEP and I'll send you my wind-down list").
+- 1 trust video: an honest answer, a routine, or "what I take and when". Ends with a real question she wants answered in the comments, or a send/save line. No comment-word giveaways ("Comment SLEEP and I'll send you...") until a DM tool sends them automatically, because nobody is there to send them by hand.
 - 1 product video: the product in real daily use (night routine, coffee, honey stick in tea, sachet in a smoothie). The product appears after second 5, never as the opening.
 - About 70% of the week uses formats that already worked for us or for solid references; about 30% tries something new.
 
@@ -25,7 +25,7 @@ for: scripts | edit: owner
 4. Length 12 to 22 seconds. One 45 to 75 second list video ("what I take and when") is allowed per week.
 5. The point lands by second 10. Most viewers leave around second 11 to 19.
 6. Written for her life: specific moments (3am, the reheated coffee, the school run) beat general statements.
-7. Ends on a line worth sending or a comment-word offer, never on an A/B/C quiz.
+7. Ends on a line worth sending, a reason to save, or one honest question, never on an A/B/C quiz.
 8. Words: short, spoken, friendly. If a line sounds like an ad, rewrite it the way she would say it to a friend.
 9. Three opening lines per video: the chosen one plus two backups. Text openings need no extra filming; spoken openings are filmed as 2-second takes.
 
