@@ -11,9 +11,10 @@ Every video is about her day and how she feels, not about the ingredient. She sh
 ## vid.mix: The weekly mix (6 videos)
 for: scripts | edit: owner
 
-- 4 reach videos: no product pitch. Relatable moment, "why does this happen", one tiny fix, slow POV, do it with me.
-- 1 trust video: an honest answer, a routine, or "what I take and when". Ends with a real question she wants answered in the comments, or a send/save line. No comment-word giveaways ("Comment SLEEP and I'll send you...") until a DM tool sends them automatically, because nobody is there to send them by hand.
-- 1 product video: the product in real daily use (night routine, coffee, honey stick in tea, sachet in a smoothie). The product appears after second 5, never as the opening.
+- She talks in every video: to camera, or as her own voiceover. She is the reason people watch, so silent text-only videos are the exception (at most 1 a week, only after one has worked for us).
+- 2 story videos (kind: reach): a relatable moment told in her own words (storytime, "nobody talks about this", the 3am wake up). No product. These bring new people in.
+- 3 product videos (kind: product): the product inside her real day while she talks: morning or night routine, "what I take and why", get ready with me, day in my life, coffee or tea moment. The product appears after second 5 and she says in her own words why she uses it. Use a different product each time where possible.
+- 1 trust video (kind: trust): an honest answer to camera ("is ashwagandha worth it?", "why I picked this one", "what I wish I knew before trying it"). Ends with a real question for the comments, or a send/save line. No comment-word giveaways until a DM tool sends them automatically.
 - About 70% of the week uses formats that already worked for us or for solid references; about 30% tries something new.
 
 ## vid.script: Every script must pass these
@@ -28,6 +29,7 @@ for: scripts | edit: owner
 7. Ends on a line worth sending, a reason to save, or one honest question, never on an A/B/C quiz.
 8. Words: short, spoken, friendly. If a line sounds like an ad, rewrite it the way she would say it to a friend.
 9. Three opening lines per video: the chosen one plus two backups. Text openings need no extra filming; spoken openings are filmed as 2-second takes.
+10. She speaks in every video (to camera or voiceover), at a calm pace of about 2.5 words per second. The words sound like her talking to a friend, not a read-out ad.
 
 ## vid.filming: What the creator can be asked to film
 for: scripts | edit: owner
@@ -52,12 +54,13 @@ for: scripts | edit: owner
 
 A reference must pass all of these before it is used:
 1. UGC style: one real person, filmed on a phone, at home or a normal everyday place. Checked by watching (or a video description), never by numbers alone.
-2. Recreatable under vid.filming.
-3. In or near our niche: sleep, stress, energy, mom life, routines, supplements, wellness habits.
-4. Floor: at least 20K views, account of at least 5K followers whose normal reel gets at least 1K views, at least 1% likes per view, at least 100 sends or saves where shown, posted at least 7 days ago and within the last 90 days.
-5. Not driven by a celebrity, giveaway, trending audio, paid boost or brand ad production.
+2. She talks: references for product, trust and story videos must have the creator speaking (to camera or voiceover). Silent reels can only lend pace or a text style.
+3. Recreatable under vid.filming.
+4. In or near our niche: sleep, stress, energy, mom life, routines, supplements, wellness habits.
+5. Floor: at least 20K views, account of at least 5K followers whose normal reel gets at least 1K views, at least 1% likes per view, at least 100 sends or saves where shown, posted at least 7 days ago and within the last 90 days.
+6. Not driven by a celebrity, giveaway, trending audio, paid boost or brand ad production.
 Ranking: views divided by the account's normal views, then sends and saves per view. Mix: about 70% solid winners (3 to 10 times the account's normal, usually 20K to 500K views), about 30% big outliers. If fewer than 8 references pass in a week, lower the view floor to 10K for that week and say so.
-What we copy from a reference: the format, pace and structure. Never the words, the person or the exact scenes.
+What we copy from a reference: the format, pace and structure. Never the words, the person or the exact scenes. Every idea says how we make it ours: what changes, where our product goes, and the key line she says.
 
 ## vid.posting: How videos are posted
 for: scripts | edit: owner
@@ -90,20 +93,20 @@ Rules: structure/function wording only, no disease claims; no news about other b
 ## vid.scan: What the weekly reference scan searches
 for: scripts | edit: owner
 
-Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works:
-- tired mom
-- mom burnout
-- mental load
-- day in my life as a mom
-- my night routine
-- my morning routine
-- my wind down routine
-- things that helped my cortisol
+Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works. Talking formats first:
+- supplements i take every day
+- what i take for stress
+- my honest review ashwagandha
+- ashwagandha experience
+- shilajit benefits for women
+- morning routine as a mom
+- night routine for better sleep
+- get ready with me mom
+- storytime mom life
+- things nobody tells you about motherhood
 - why am i always tired
-- 3am wake up
-- nervous system reset
-- supplements i actually take
-- ashwagandha
-- shilajit
+- cortisol tips for women
+- mom burnout
+- my wind down routine
 Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
 Platform: Instagram first. YouTube Shorts and TikTok are added once the Instagram scan is proven.
