@@ -90,18 +90,19 @@ Rules: structure/function wording only, no disease claims; no news about other b
 ## vid.scan: What the weekly reference scan searches
 for: scripts | edit: owner
 
-Instagram keyword searches (reels), changed as we learn what works:
+Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works:
 - tired mom
 - mom burnout
 - mental load
-- cortisol tips
+- day in my life as a mom
+- my night routine
+- my morning routine
+- my wind down routine
+- things that helped my cortisol
+- why am i always tired
+- 3am wake up
 - nervous system reset
-- night routine
-- morning routine
-- supplement routine
-- what i take daily
-- sleep tips
-- slow living
+- supplements i actually take
 - ashwagandha
 - shilajit
 Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
