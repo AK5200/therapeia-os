@@ -21,7 +21,7 @@ for: scripts | edit: owner
 for: scripts | edit: owner
 
 1. Opening: names a feeling or moment in plain words, 10 words or fewer, on screen from the first frame.
-2. No ingredient names, studies, numbers or brand in the first 5 seconds.
+2. Never open with the product: no ingredient name, study or brand in the hook or the first 3 seconds. The product appears after attention is locked (second 3 to 8). Specific numbers and named moments (day 5, 3am, 1,000 meals) make hooks stronger.
 3. One idea per video. Never stack myth, truth, task and question in one video.
 4. Talking videos 20 to 30 seconds (35 max). One "what I take and when" list video of up to 60 seconds is allowed per week.
 5. The hook wins frame 1 and the point lands by second 10: most of our viewers leave around second 11 to 19, so the setup stays tight.
