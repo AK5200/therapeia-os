@@ -303,7 +303,7 @@
       if (!open) return `<li>${head}</li>`;
       const spoken = x.opening_type ? x.opening_type === 'spoken' : (x.shots || []).some(r => r.vo && !/^\(?(none|silence)\)?$/i.test(String(r.vo).trim()));
       const plan = x.plan || {};
-      const outline = !full && (plan.angle || (plan.outline || []).length) ? `${plan.angle ? `<p class="small"><b>The idea:</b> ${esc(plan.angle)}</p>` : ''}${(plan.outline || []).length ? `<p class="small"><b>Rough plan:</b></p><ol class="hooks alt">${plan.outline.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''}` : '';
+      const outline = !full && (plan.angle || (plan.outline || []).length) ? `${plan.angle ? `<p class="small"><b>The idea:</b> ${esc(plan.angle)}</p>` : ''}${(plan.outline || []).length ? `<p class="small"><b>Rough plan:</b></p><ul class="small" style="margin:4px 0 12px 18px;display:grid;gap:4px">${plan.outline.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}` : '';
       const hk = x.hooks || [];
       const hooks = hk.length ? `<li><b>Use this one:</b> ${esc(hk[0])}</li>` + (hk.length > 1 ? `</ol><p class="small muted">Backup lines if it doesn't work:</p><ol class="hooks alt">${hk.slice(1).map(h => `<li>${esc(h)}</li>`).join('')}` : '') : '';
       const shots = full ? `<div class="scroll-x"><table class="shots"><thead><tr><th>Time</th><th>What she does</th><th>Text on screen</th><th>Voiceover</th></tr></thead><tbody>${x.shots.map(r => `<tr><td>${esc(r.t)}</td><td>${esc(r.action)}</td><td>${esc(r.text)}</td><td>${esc(r.vo)}</td></tr>`).join('')}</tbody></table></div>` : '';
