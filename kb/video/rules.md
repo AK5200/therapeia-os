@@ -65,7 +65,7 @@ for: scripts | edit: owner
 - Instagram first. The same video goes to YouTube Shorts and TikTok without a watermark.
 - Title and first caption line: plain and searchable ("Why you wake up at 3am"), not clever.
 - 3 to 4 relevant tags. Never unrelated tags (#skincare, #workout).
-- Caption: one short line that adds to the video, the send line or comment word, then the FDA disclaimer when needed.
+- Caption: one short line that adds to the video, the send line or question, then the FDA disclaimer when needed.
 
 ## vid.score: Weekly scoreboard and what to do with it
 for: scripts | edit: owner

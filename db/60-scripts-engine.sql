@@ -49,6 +49,23 @@ update public.kb_sections set body = $kb$Instagram keyword searches (reels), wri
 - shilajit
 Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
 Platform: Instagram first. YouTube Shorts and TikTok are added once the Instagram scan is proven.$kb$, version = version + 1, updated_at = now(), updated_by = 'claude' where id = 'vid.script';
+update public.kb_sections set body = $kb$Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works:
+- tired mom
+- mom burnout
+- mental load
+- day in my life as a mom
+- my night routine
+- my morning routine
+- my wind down routine
+- things that helped my cortisol
+- why am i always tired
+- 3am wake up
+- nervous system reset
+- supplements i actually take
+- ashwagandha
+- shilajit
+Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
+Platform: Instagram first. YouTube Shorts and TikTok are added once the Instagram scan is proven.$kb$, version = version + 1, updated_at = now(), updated_by = 'claude' where id = 'vid.posting';
 
 -- reels the first quick screen dropped by mistake (screen call failed, or "not about supplements") get another look next scan
 delete from public.video_references where ugc_reason like 'Screened out from the cover and caption: screen failed%'
