@@ -44,6 +44,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </head>
 <body>
 <main id="m"><p class="msg">Loading your script…</p></main>
+<script src="js/scriptdoc.js"></script>
 <script>
 (async () => {
   const U = 'https://weshvnbovvzucjxymllc.supabase.co/rest/v1/rpc/script_for_creator', K = 'sb_publishable_LanJWQb6UUfBApA_3sURaQ_NgsbXzM9';
@@ -57,6 +58,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   } catch (e) {}
   if (!x || !x.title) { m.innerHTML = '<p class="msg">This script link is not active. Ask for a new link.</p>'; return; }
   document.title = x.title + ' · video script';
+  if (x.card && window.scriptDoc) {
+    m.innerHTML = `<header><div class="brand">${esc(x.brand || '')} · video script</div></header>${window.scriptDoc(x)}
+      <ul class="rules"><li>Send the raw clips, plus one full take.</li><li>Text on screen in big, high-contrast letters from the first frame.</li><li>If a line feels like an ad when you say it, say it the way you would to a friend.</li></ul>
+      <p class="noprint"><button type="button" onclick="window.print()">Save as PDF</button></p>`;
+    return;
+  }
   const meta = [['Props', x.props], ['Sound', x.sound], ['Voice', x.voice_note], ['Caption', x.caption], ['Tags', x.tags]].filter(r => r[1]);
   m.innerHTML = `
     <header><div class="brand">${esc(x.brand || '')} · video script</div><h1>${esc(x.title)}</h1></header>
