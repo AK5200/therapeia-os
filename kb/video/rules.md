@@ -11,11 +11,16 @@ Every video is about her day and how she feels, not about the ingredient. She sh
 ## vid.mix: The weekly mix (6 videos)
 for: scripts | edit: owner
 
-- She talks in every video: to camera, or as her own voiceover. She is the reason people watch, so silent text-only videos are the exception (at most 1 a week, only after one has worked for us).
-- 2 story videos (kind: reach): a relatable moment told in her own words (storytime, "nobody talks about this", the 3am wake up). No product. These bring new people in.
-- 3 product videos (kind: product): the product inside her real day while she talks: morning or night routine, "what I take and why", get ready with me, day in my life, coffee or tea moment. The product appears after second 5 and she says in her own words why she uses it. Use a different product each time where possible.
-- 1 trust video (kind: trust): an honest answer to camera ("is ashwagandha worth it?", "why I picked this one", "what I wish I knew before trying it"). Ends with a real question for the comments, or a send/save line. No comment-word giveaways until a DM tool sends them automatically.
-- About 70% of the week uses formats that already worked for us or for solid references; about 30% tries something new.
+The week follows the Trust Engine series (the format the creator already knows). Same series every week, numbered episodes:
+- Mon: The 7-Day Reset (talking to camera). One small habit experiment for the week, told honestly. Usually no product.
+- Tue: Things I Stopped Believing (talking to camera). One belief she used to hold, the myth, the truth, what she changed. Usually no product.
+- Wed: Kitchen Recipe (hands, with her voiceover). A drink or snack with our product inside. Shot list with one money shot at 60fps; full recipe in the caption.
+- Thu: The Honest Supplement Diary (talking to camera). Honest product education: timelines, how and when she takes it, what to expect. Product shown in real use.
+- Sat: Kitchen Recipe (hands, with her voiceover). A second recipe, a different product from Wednesday where possible.
+- Sun: Wellness Theater (skit). A funny character skit about stress, sleep or wellness trends. She plays every role (outfit, prop or seat change); nobody else appears.
+Every video is tagged with one pillar: Skepticism & Proof, Education & Science, Ritual, Identity & Lifestyle, or Founder Story & Community.
+She speaks in every video: to camera on Mon, Tue and Thu, in character on Sun, and as her own voiceover on the recipe days.
+About 70% of the week uses formats that already worked for us or for solid references; about 30% tries something new.
 
 ## vid.script: Every script must pass these
 for: scripts | edit: owner
@@ -23,7 +28,7 @@ for: scripts | edit: owner
 1. Opening: names a feeling or moment in plain words, 10 words or fewer, on screen from the first frame.
 2. Never open with the product: no ingredient name, study or brand in the hook or the first 3 seconds. The product appears after attention is locked (second 3 to 8). Specific numbers and named moments (day 5, 3am, 1,000 meals) make hooks stronger.
 3. One idea per video. Never stack myth, truth, task and question in one video.
-4. Talking videos 20 to 30 seconds (35 max). One "what I take and when" list video of up to 60 seconds is allowed per week.
+4. Talking and skit videos 25 to 35 seconds (the point still lands by second 10). Recipe videos 15 to 30 seconds. One "what I take and when" list video of up to 60 seconds is allowed per week.
 5. The hook wins frame 1 and the point lands by second 10: most of our viewers leave around second 11 to 19, so the setup stays tight.
 6. Written for her life: specific moments (3am, the reheated coffee, the school run) beat general statements.
 7. Every video ends the same way: an engagement question (A / B / C, or one honest question) spoken AND on screen, then a follow line.
@@ -93,20 +98,22 @@ Rules: structure/function wording only, no disease claims; no news about other b
 ## vid.scan: What the weekly reference scan searches
 for: scripts | edit: owner
 
-Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works. Talking formats first:
+Instagram keyword searches (reels), written the way creators caption their own videos, changed as we learn what works. Talking formats first, then recipes and skits:
 - supplements i take every day
-- what i take for stress
 - my honest review ashwagandha
 - ashwagandha experience
-- shilajit benefits for women
 - morning routine as a mom
 - night routine for better sleep
-- get ready with me mom
 - storytime mom life
-- things nobody tells you about motherhood
+- things i stopped believing
+- 7 day challenge sleep
 - why am i always tired
 - cortisol tips for women
-- mom burnout
-- my wind down routine
+- ashwagandha latte recipe
+- healthy mocktail recipe
+- sleepy girl mocktail
+- honey latte recipe
+- wellness skit
+- mom stress skit
 Also scanned: the creator collab reels of the brands on the Rivals watch list (direct, adjacent and inspiration tiers).
 Platform: Instagram first. YouTube Shorts and TikTok are added once the Instagram scan is proven.
