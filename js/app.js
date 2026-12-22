@@ -290,6 +290,7 @@
 
   // ---------- VIDEO SCRIPTS (UGC creator) ----------
   const scriptUrl = x => new URL('script.html?t=' + encodeURIComponent(x.share_token), location.href).href;
+  const packUrl = tok => new URL('script.html?w=' + encodeURIComponent(tok), location.href).href;
   async function scripts() {
     let L; try { L = await S.db.scripts(); } catch (e) { return `<div class="empty"><h3>Could not load</h3><p>${esc(e.message)}</p></div>`; }
     if (!L.length) return `<div class="empty"><h3>No scripts yet</h3><p>Each week the AI proposes 6 video ideas here. You approve the ideas, then the full scripts are written for your creator.</p></div>`;
@@ -299,7 +300,7 @@
     const weeks = [...new Set(L.map(x => x.week_start))];
     const card = x => {
       const open = S.scriptOpen === x.id, full = (x.shots || []).length > 0;
-      const head = `<button class="rowlink" type="button" data-script="${x.id}" aria-expanded="${open}"><span class="rt"><b style="white-space:normal">${esc(x.title)}</b><small>${x.post_day ? esc(x.post_day) + ' · ' : ''}${esc(FMT[x.format] || x.format || 'Video')}${x.length_sec ? ` · ${x.length_sec}s` : ''}${x.film_minutes ? ` · ${x.film_minutes} min to film` : ''}</small></span><span class="pill ${KIND[x.kind][1]}">${KIND[x.kind][0]}</span><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></button>`;
+      const head = `<button class="rowlink" type="button" data-script="${x.id}" aria-expanded="${open}"><span class="rt"><b style="white-space:normal">${esc(x.title)}</b><small>${x.post_day ? esc(x.post_day) + ' · ' : ''}${x.series ? esc(x.series) + (x.episode ? ' Ep ' + x.episode : '') + ' · ' : ''}${esc(FMT[x.format] || x.format || 'Video')}${x.length_sec ? ` · ${x.length_sec}s` : ''}${x.film_minutes ? ` · ${x.film_minutes} min to film` : ''}</small></span><span class="pill ${KIND[x.kind][1]}">${KIND[x.kind][0]}</span><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></button>`;
       if (!open) return `<li>${head}</li>`;
       const spoken = x.opening_type ? x.opening_type === 'spoken' : (x.shots || []).some(r => r.vo && !/^\(?(none|silence)\)?$/i.test(String(r.vo).trim()));
       const plan = x.plan || {};
@@ -315,8 +316,9 @@
       if (x.card && window.scriptDoc) return `<li>${head}<div class="script-body">${x.why ? `<p class="lead small"><b>Why this video:</b> ${esc(x.why)}</p>` : ''}${window.scriptDoc(x)}${x.review_note ? `<p class="small muted">Note: ${esc(x.review_note)}</p>` : ''}${acts}</div></li>`;
       return `<li>${head}<div class="script-body">${x.why ? `<p class="lead small"><b>Why this video:</b> ${esc(x.why)}</p>` : ''}${outline}${oursBox}${x.reference_url ? `<p class="small"><b>Reference:</b> <a href="${esc(x.reference_url)}" target="_blank" rel="noopener">${esc(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a>${x.reference_note ? ` · ${esc(x.reference_note)}` : ''}</p>` : ''}${hooks ? `<p class="small"><b>${!full ? 'Opening line' : spoken ? 'Say this first (film all lines, 2 seconds each)' : 'Opening text (add in the edit, no extra filming)'}:</b></p><ol class="hooks">${hooks}</ol>` : ''}${shots}${meta}${x.review_note ? `<p class="small muted">Note: ${esc(x.review_note)}</p>` : ''}${acts}</div></li>`;
     };
-    return `<p class="lead">Six short videos a week for your creator: four for reach, one for trust, one for product. You approve the ideas; she gets a link she can film from.</p>`
-      + weeks.map(w => { const items = L.filter(x => x.week_start === w); return `<section class="sec"><h2>Week of ${fmt(w + 'T12:00:00', { month: 'short', day: 'numeric' })} <small class="muted">${items.filter(x => x.status !== 'rejected').length} videos</small></h2>${items.filter(x => x.status === 'idea').length > 1 ? `<div class="row-actions"><button class="btn sm" type="button" data-script-all="${items.filter(x => x.status === 'idea').map(x => x.id).join(',')}">Approve all ${items.filter(x => x.status === 'idea').length} ideas</button></div>` : ''}<ul class="list">${items.map(card).join('')}</ul></section>`; }).join('');
+    return `<p class="lead">Six short videos a week for your creator, in the Trust Engine series she knows: Mon 7-Day Reset, Tue Things I Stopped Believing, Wed and Sat Kitchen Recipe, Thu Honest Supplement Diary, Sun Wellness Theater. You approve the ideas; she gets one weekly pack she can film from.</p>`
+      + weeks.map(w => { const items = L.filter(x => x.week_start === w), ideas = items.filter(x => x.status === 'idea'), ready = items.filter(x => ['ready', 'filmed', 'posted'].includes(x.status)).length;
+        return `<section class="sec"><h2>Week of ${fmt(w + 'T12:00:00', { month: 'short', day: 'numeric' })} <small class="muted">${items.filter(x => x.status !== 'rejected').length} videos${ready ? ` · ${ready} ready to film` : ''}</small></h2><div class="row-actions">${ideas.length > 1 ? `<button class="btn sm" type="button" data-script-all="${ideas.map(x => x.id).join(',')}">Approve all ${ideas.length} ideas</button>` : ''}${ready ? `<button class="btn primary sm" type="button" data-script-pack="${w}" data-mode="copy">Copy creator pack link</button><button class="btn sm" type="button" data-script-pack="${w}" data-mode="open">Open weekly pack</button>` : ''}</div><ul class="list">${items.map(card).join('')}</ul></section>`; }).join('');
   }
 
   // ---------- SETTINGS ----------
@@ -627,6 +629,13 @@
     v.querySelectorAll('[data-script-no]').forEach(b => b.onclick = () => act(() => S.db.scriptDecide(b.dataset.scriptNo, false, sNote(b.dataset.scriptNo)), 'Idea rejected. A new idea will replace it.'));
     v.querySelectorAll('[data-script-all]').forEach(b => b.onclick = () => act(async () => { for (const id of b.dataset.scriptAll.split(',')) await S.db.scriptDecide(id, true, sNote(id)); }, 'All ideas approved. The scripts will be written next.'));
     v.querySelectorAll('[data-script-mark]').forEach(b => b.onclick = () => act(() => S.db.scriptMark(b.dataset.scriptMark, b.dataset.to), b.dataset.to === 'filmed' ? 'Marked as filmed' : 'Marked as posted'));
+    v.querySelectorAll('[data-script-pack]').forEach(b => b.onclick = async () => {
+      const win = b.dataset.mode === 'open' ? window.open('', '_blank') : null;
+      try { const tok = await S.db.scriptWeekLink(b.dataset.scriptPack), url = packUrl(tok);
+        if (win) { win.location = url; return; }
+        try { await navigator.clipboard.writeText(url); toast('Pack link copied. Send it to your creator: all the week\'s ready scripts in one page.'); } catch (e) { toast(url); }
+      } catch (e) { if (win) win.close(); toast(e.message || String(e), 'bad'); }
+    });
     v.querySelectorAll('[data-script-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.scriptCopy); toast('Link copied. Send it to your creator.'); } catch (e) { toast(b.dataset.scriptCopy); } });
     v.querySelectorAll('[data-rule-off]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOff, false), 'Rule turned off'));
     v.querySelectorAll('[data-rule-on]').forEach(b => b.onclick = () => act(() => S.db.setRule(b.dataset.ruleOn, true), 'Rule turned on. The AI follows it from the next post.'));

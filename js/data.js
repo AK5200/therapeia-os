@@ -110,6 +110,7 @@
       async scripts() { return JSON.parse(JSON.stringify(scripts)); },
       async scriptDecide(id, ok, note) { const x = scripts.find(v => v.id === id); x.status = ok ? 'approved' : 'rejected'; x.review_note = note || null; },
       async scriptMark(id, status, url) { const x = scripts.find(v => v.id === id); x.status = status; if (url) x.post_url = url; },
+      async scriptWeekLink(week) { return '00000000-0000-4000-8000-' + String(week).replace(/-/g, '').padEnd(12, '0').slice(0, 12); },
       async setRule(id, on) {
         const r = learning.rules.find(x => x.id === id); if (!r) throw new Error('Not found');
         if (on && learning.rules.filter(x => x.status === 'active' && x.agent === r.agent).length >= 12) throw new Error('This step already has 12 rules. Turn one off first.');
@@ -162,6 +163,7 @@
       async scripts() { const from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10); return ok(await sb.from('video_scripts').select('*').eq('client_id', C.clientId).gte('week_start', from).order('week_start', { ascending: false }).order('slot')); },
       async scriptDecide(id, okv, note) { return ok(await sb.rpc('os_script_decide', { p_id: id, p_ok: okv, p_note: note || null })); },
       async scriptMark(id, status, url) { return ok(await sb.rpc('os_script_mark', { p_id: id, p_status: status, p_url: url || null })); },
+      async scriptWeekLink(week) { return ok(await sb.rpc('os_script_week_link', { p_client: C.clientId, p_week: week })); },
       async insights(origins) {
         const since = d => new Date(Date.now() - d * 864e5).toISOString();
         const rows = ok(await sb.from('insights').select('*').eq('client_id', C.clientId).in('origin', origins).order('created_at', { ascending: false }).limit(200))
