@@ -61,7 +61,7 @@
       ${rc ? `<div class="sd-box">${sec('THE RECIPE: ' + e(rc.name || ''), `<div class="sd-two"><div><b>You'll need</b><ul>${(rc.ingredients || []).map(i => `<li>${e(i)}</li>`).join('')}</ul></div><div><b>How</b><ol>${(rc.steps || []).map(i => `<li>${e(i)}</li>`).join('')}</ol></div></div>`)}</div>` : ''}
       ${shots.length ? sec('SHOT LIST', `<ul class="sd-shots">${shots.map(k => `<li class="${k.money ? 'money' : ''}"><span>${k.money ? '<b>MONEY SHOT (film at 60fps):</b> ' : ''}${e(k.shot)}</span><small>${e(k.framing || '')}</small></li>`).join('')}</ul>`) : ''}
       ${(c.text_timeline || []).length ? sec('ON-SCREEN TEXT TIMELINE', `<p>${c.text_timeline.map(r => `${e(r.t)}: "${e(r.text)}"`).join(' | ')}</p>`) : ''}
-      ${sec(silent ? 'SOUND (no talking, no voiceover)' : 'AUDIO / MUSIC', p(c.audio))}
+      ${sec(silent ? 'SOUND (no talking, no voiceover)' : 'AUDIO / MUSIC', p(c.audio) + (silent && x.reference_url ? '<p><small>Tip: open the reference reel, tap the sound name at the bottom and choose Use audio if Instagram offers it.</small></p>' : ''))}
       ${sec('FILMING SETUP', p(c.filming_setup))}
       ${c.props ? sec('PROPS', p(c.props)) : ''}
       ${sec('EST. FILMING TIME', p(x.film_minutes ? `${x.film_minutes} minutes` : ''))}
