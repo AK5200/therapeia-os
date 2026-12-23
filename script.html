@@ -67,13 +67,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     const day = new Date(P.week_start + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     document.title = 'Filming pack · week of ' + day;
     if (!L.length) { m.innerHTML = `<header><div class="brand">${esc(P.brand || '')} · filming pack</div><h1>Week of ${esc(day)}</h1></header><p class="msg">The scripts for this week are still being written. Check back soon.</p>`; return; }
-    const STY = { talking: 'Talking to camera', recipe: 'Hands + voiceover', skit: 'Skit (you play every role)' };
+    const STY = { talking: 'Talking', silent: 'Silent (music + text)', recipe: 'Hands + voiceover', skit: 'Skit (you play every role)' };
+    const nSil = L.filter(x => (x.card || {}).style === 'silent').length;
     const mins = L.reduce((n, x) => n + (Number(x.film_minutes) || 0), 0);
     m.innerHTML = `<header><div class="brand">${esc(P.brand || '')} · weekly filming pack</div><h1>Week of ${esc(day)}</h1></header>
-      <ul class="facts"><li>${L.length} videos</li>${mins ? `<li>About ${mins} min of filming</li>` : ''}<li>Vertical 9:16</li><li>You speak in every video</li></ul>
+      <ul class="facts"><li>${L.length} videos</li>${mins ? `<li>About ${mins} min of filming</li>` : ''}<li>Vertical 9:16</li><li>${L.length - nSil} talking · ${nSil} silent</li></ul>
       <section class="card"><h2>This week</h2><div class="tablewrap"><table class="week"><thead><tr><th>Day</th><th>Series</th><th>Video</th><th>Format</th><th>Time</th></tr></thead><tbody>${L.map(x => { const c = x.card || {}; return `<tr><td>${esc(x.post_day || '')}</td><td>${esc(x.series || c.series || '')}${(x.episode || c.episode) ? ' · Ep ' + esc(x.episode || c.episode) : ''}</td><td><b>${esc(x.title)}</b></td><td>${esc(STY[c.style] || '')}</td><td>${x.length_sec ? esc(x.length_sec) + 's' : ''}${x.film_minutes ? ' · ' + esc(x.film_minutes) + ' min' : ''}</td></tr>`; }).join('')}</tbody></table></div></section>
       <section class="card"><h2>Hook index (the text on frame 1)</h2><ol class="hooks">${L.map(x => `<li><b>${esc(x.post_day || '')}</b><span>${esc(((x.card || {}).hook || {}).on_screen || (x.hooks || [])[0] || '')}</span></li>`).join('')}</ol></section>
-      <ul class="rules"><li>Send the raw clips for every video, plus one full take.</li><li>Recipe days: film your hands, then record your voiceover. Money shots at 60fps.</li><li>Text on screen in big, high-contrast letters from the first frame.</li><li>If a line feels like an ad when you say it, say it the way you would to a friend.</li></ul>
+      <ul class="rules"><li>Send the raw clips for every video, plus one full take.</li><li>Watch the reference first, then follow the card: it says what to show, what to say and what to do with the product.</li><li>Silent videos: no talking and no voiceover. Use the sound named on the card; the text is added in the edit.</li><li>Text on screen in big, high-contrast letters from the first frame.</li><li>If a line feels like an ad when you say it, say it the way you would to a friend.</li></ul>
       <p class="noprint"><button type="button" onclick="window.print()">Save as PDF</button></p>
       ${L.map(x => `<section class="video">${window.scriptDoc(x)}</section>`).join('')}`;
     return;
