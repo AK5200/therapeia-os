@@ -5,29 +5,30 @@
   const css = `.sd{display:grid;gap:14px;line-height:1.5}
 .sd .sd-tag{font-size:12px;font-weight:700;letter-spacing:.03em;color:#B07A1E}
 .sd h3{margin:0;font-size:20px}
-.sd .sd-sub{font-size:13px;font-weight:700;color:#4E5E3F}
+.sd .sd-sub{font-size:13px;font-weight:700;color:var(--muted,#4E5E3F)}
 .sd .sd-box{border:1px solid var(--line,#DDD8C8);border-radius:10px;padding:10px 12px;background:var(--soft,#F3F1EA)}
-.sd .sd-tip{border:1px solid #E5C77D;border-radius:10px;padding:10px 12px;background:#FBF4E2}
+.sd .sd-tip{border:1px solid #E5C77D;border-radius:10px;padding:10px 12px;background:#FBF4E2;color:#2A2413}
 .sd h4{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#B07A1E}
 .sd p{margin:0}
 .sd .sd-hook{font-size:17px;font-weight:700}
 .sd .sd-script{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;display:grid;gap:6px;background:var(--soft,#F3F1EA);border-radius:10px;padding:12px}
-.sd .sd-dir{color:#6B6B6B}
+.sd .sd-dir{color:var(--muted,#6B6B6B)}
 .sd .sd-t{color:#B07A1E;font-weight:700;margin-right:6px}
 .sd ul{margin:4px 0 0 18px;padding:0}
 .sd .sd-caption{white-space:pre-wrap}
 .sd .sd-shots{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:shot}
 .sd .sd-shots li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 10px;border-radius:10px;background:var(--soft,#F3F1EA);counter-increment:shot}
 .sd .sd-shots li::before{content:counter(shot);font-weight:700;color:#B07A1E;grid-row:span 2}
-.sd .sd-shots li.money{background:#FBF4E2;border:1px solid #E5C77D}
-.sd .sd-shots small{color:#6B6B6B}
+.sd .sd-shots li.money{background:#FBF4E2;border:1px solid #E5C77D;color:#2A2413}
+.sd .sd-shots small{color:var(--muted,#6B6B6B)}
+.sd .sd-shots li.money small{color:#5A5136}
 .sd .sd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .sd ol{margin:4px 0 0 18px;padding:0}
 .sd .sd-rvo{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line,#DDD8C8);border:1px solid var(--line,#DDD8C8);border-radius:10px;overflow:hidden;font-size:14px}
 .sd .sd-rvo>div{background:var(--surface,#FFFDFA);padding:8px 10px}
 .sd .sd-rvo .h{font-weight:700;background:var(--soft,#F3F1EA)}
 .sd .sd-rvo .o{font-weight:600}
-.sd .sd-prod{border:1px solid #9CC3A6;border-radius:10px;padding:10px 12px;background:#EEF6EF;display:grid;gap:4px}
+.sd .sd-prod{border:1px solid #9CC3A6;border-radius:10px;padding:10px 12px;background:#EEF6EF;color:#12261B;display:grid;gap:4px}
 @media print{.sd .sd-box,.sd .sd-tip,.sd .sd-script{break-inside:avoid}}`;
   function ensureCss() {
     if (document.getElementById('sd-css')) return;
@@ -47,7 +48,7 @@
       <div><div class="sd-tag">VIDEO ${e(x.slot || '')}${x.post_day ? ' · ' + e(x.post_day).toUpperCase() : ''}${x.week_start ? ' · WEEK OF ' + e(x.week_start) : ''}</div>
         <h3>${e(x.title)}</h3>
         <div class="sd-sub">BARB: ${e(c.barb || '')}${pillar ? ' | ' + e(pillar) : ''}${series ? ` | Series: ${e(series)}${ep ? ' (Ep ' + e(ep) + ')' : ''}` : ''}</div>
-        <div class="sd-sub" style="font-weight:600;color:#6B6B6B">${e(STYLE[style] || KIND[x.kind] || '')}${style && KIND[x.kind] ? ' · ' + e(KIND[x.kind]) : ''}${x.format ? ' · ' + e(x.format) : ''}</div></div>
+        <div class="sd-sub" style="font-weight:600">${e(STYLE[style] || KIND[x.kind] || '')}${style && KIND[x.kind] ? ' · ' + e(KIND[x.kind]) : ''}${x.format ? ' · ' + e(x.format) : ''}</div></div>
       ${c.why_hook ? `<div class="sd-box"><b>Why ${e(c.barb || 'this hook')}:</b> ${e(c.why_hook)}</div>` : ''}
       ${x.reference_url ? sec('REFERENCE VIDEO', `<p><a href="${e(x.reference_url)}" target="_blank" rel="noopener">${e(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a></p>${p(c.reference_note || x.reference_note)}`) : ''}
       ${rvo.length ? sec('THE REFERENCE, BEAT BY BEAT, AND WHAT YOU DO IN OURS', `<div class="sd-rvo"><div class="h">Time</div><div class="h">In the reference</div><div class="h">In ours</div>${rvo.map(r => `<div class="sd-t">${e(r.t)}</div><div>${e(r.reference)}</div><div class="o">${e(r.ours)}</div>`).join('')}</div>`) : ''}
