@@ -43,11 +43,12 @@
     const p = v => v ? `<p>${e(v)}</p>` : '';
     const series = x.series || c.series, ep = x.episode || c.episode, pillar = x.pillar || c.pillar, style = c.style || (x.opening_type === 'voiceover' ? 'recipe' : x.opening_type === 'text' ? 'silent' : '');
     const silent = style === 'silent', rvo = c.reference_vs_ours || [], pu = c.product_use;
+    const formula = c.formula || (x.plan || {}).formula || x.formula, route = ({ wellness_shot: 'Wellness Shot', upgrade_drink: 'Upgrade Your Drink', lab_proof: 'Lab Test Check' })[formula], variant = c.variant || (x.plan || {}).variant || x.variant, theme = c.theme_line || (x.plan || {}).theme_line;
     const rc = c.recipe, shots = c.shot_list || [], chars = c.characters || [];
     return `<div class="sd">
       <div><div class="sd-tag">VIDEO ${e(x.slot || '')}${x.post_day ? ' · ' + e(x.post_day).toUpperCase() : ''}${x.week_start ? ' · WEEK OF ' + e(x.week_start) : ''}</div>
         <h3>${e(x.title)}</h3>
-        <div class="sd-sub">BARB: ${e(c.barb || '')}${pillar ? ' | ' + e(pillar) : ''}${series ? ` | Series: ${e(series)}${ep ? ' (Ep ' + e(ep) + ')' : ''}` : ''}</div>
+        <div class="sd-sub">BARB: ${e(c.barb || '')}${pillar ? ' | ' + e(pillar) : ''}${route ? ` | Route: ${e(route)}${variant ? ' (' + e(variant) + ')' : ''}` : series ? ` | Series: ${e(series)}${ep ? ' (Ep ' + e(ep) + ')' : ''}` : ''}</div>
         <div class="sd-sub" style="font-weight:600">${e(STYLE[style] || KIND[x.kind] || '')}${style && KIND[x.kind] ? ' · ' + e(KIND[x.kind]) : ''}${x.format ? ' · ' + e(x.format) : ''}</div></div>
       ${c.why_hook ? `<div class="sd-box"><b>Why ${e(c.barb || 'this hook')}:</b> ${e(c.why_hook)}</div>` : ''}
       ${x.reference_url ? sec('REFERENCE VIDEO', `<p><a href="${e(x.reference_url)}" target="_blank" rel="noopener">${e(x.reference_url.replace(/^https?:\/\/(www\.)?/, ''))}</a></p>${p(c.reference_note || x.reference_note)}`) : ''}
@@ -58,7 +59,8 @@
       ${sec('THE HOOK (Frame 1, on-screen text wins or loses it)', `<p class="sd-hook">On-screen text (frame 1): "${e(h.on_screen)}"${h.tension ? ` <small>· tension: ${e(h.tension)}</small>` : ''}</p>${h.visual ? `<p><b>Visual:</b> ${e(h.visual)}</p>` : ''}${h.first_line ? `<p><b>Narrated (first line):</b> "${e(h.first_line)}"</p>` : ''}`)}
       ${sec('THE SETUP (Seconds 3 to 12)', p(c.setup))}
       ${sec('THE PAYOFF', p(c.payoff))}
-      ${sec('THE CTA', `${cta.ender ? `<p>Engagement ender: ${e(cta.ender)} ${silent ? '(text on screen in the last shot, and in the caption)' : '(spoken and on screen)'}</p>` : ''}${cta.follow ? `<p>${e(cta.follow)}</p>` : ''}`)}
+      ${route && theme ? sec('THE THEME LINE (word for word, right before the call to action)', `<p class="sd-hook">"${e(theme)}" <small>· ${silent ? 'text on screen in its own shot' : 'spoken and on screen'}</small></p>`) : ''}
+      ${sec('THE CALL TO ACTION (one only)', `${cta.ender ? `<p>${e(cta.ender)} ${silent ? '(text on screen in the last shot, and in the caption)' : '(spoken and on screen)'}</p>` : ''}${cta.follow ? `<p>${e(cta.follow)}</p>` : ''}`)}
       ${rc ? `<div class="sd-box">${sec('THE RECIPE: ' + e(rc.name || ''), `<div class="sd-two"><div><b>You'll need</b><ul>${(rc.ingredients || []).map(i => `<li>${e(i)}</li>`).join('')}</ul></div><div><b>How</b><ol>${(rc.steps || []).map(i => `<li>${e(i)}</li>`).join('')}</ol></div></div>`)}</div>` : ''}
       ${shots.length ? sec('SHOT LIST', `<ul class="sd-shots">${shots.map(k => `<li class="${k.money ? 'money' : ''}"><span>${k.money ? '<b>MONEY SHOT (film at 60fps):</b> ' : ''}${e(k.shot)}</span><small>${e(k.framing || '')}</small></li>`).join('')}</ul>`) : ''}
       ${(c.text_timeline || []).length ? sec('ON-SCREEN TEXT TIMELINE', `<p>${c.text_timeline.map(r => `${e(r.t)}: "${e(r.text)}"`).join(' | ')}</p>`) : ''}
