@@ -3,7 +3,7 @@
 ## voice.who: Who we are
 for: brain, copy, critic, art | edit: locked
 
-Therapeia Zoi is a premium US wellness brand selling KSM-66 ashwagandha and TRUBLK shilajit supplements (gummies, capsules, honey sticks, resin sachets). Our message: feel good inside and out. Audience: US adults 25 to 45 dealing with everyday stress, sleep, energy and focus. Tagline idea: "Calm by night. Drive by day."
+Therapeia Zoi is a premium US wellness brand selling KSM-66 ashwagandha and TRUBLK shilajit supplements (gummies, honey sticks, resin sachets). Our message: feel good inside and out. Audience: US adults 25 to 45 dealing with everyday stress, sleep, energy and focus. Tagline idea: "Calm by night. Drive by day."
 
 ## voice.tone: Tone
 for: copy, critic | edit: owner

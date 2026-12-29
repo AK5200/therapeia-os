@@ -11,7 +11,7 @@ colour field: leaf green and warm cream
 signature ingredient: ripe strawberries
 
 ## product.ksm66-ashwagandha-capsules: KSM-66 Ashwagandha Capsules
-for: brain, art, image, design_critic | edit: locked
+for: brain, art, image, design_critic | edit: retired
 
 look: an amber glass bottle with a black screw cap on top and a green and white label
 refs: DSC00569-1.png, DSC00568-1.png
@@ -27,7 +27,7 @@ colour field: butter and warm gold
 signature ingredient: honeycomb and vanilla flowers
 
 ## product.trublk-shilajit-capsules: TRUBLK Shilajit Capsules
-for: brain, art, image, design_critic | edit: locked
+for: brain, art, image, design_critic | edit: retired
 
 look: a rust-brown and white TRUBLK shilajit capsules box with orange mountain artwork
 refs: DSC00544-1.png, DSC00545-1.png

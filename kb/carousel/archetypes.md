@@ -55,7 +55,7 @@ N CTA: save (or product routine CTA in conversion/retention).
 ## arch.comparison: This or that
 for: copy, critic | edit: learn
 
-1 cover: "X or Y: which fits you?" (root powder vs standardized extract, gummies vs capsules, morning vs evening, resin vs capsules).
+1 cover: "X or Y: which fits you?" (root powder vs standardized extract, gummies vs honey sticks, morning vs evening, snap sachet vs resin jar).
 2 re-hook: the one criterion that decides it.
 3 to N-2: one criterion per slide, fair to both sides.
 N-1 payoff: "Pick X if..., pick Y if...".
@@ -129,7 +129,7 @@ for: copy, critic | edit: learn
 1 cover: the real question ("Wait, what is shilajit?").
 2 to N-1: one real question per slide as the headline, body opens with a short confident answer ("Short answer: no.") and one plain line.
 N CTA: comment ("Ask yours below").
-Questions ONLY about the product and routine: what it is, what it tastes like, how to take it, gummies vs capsules, when to take it, how long a bottle lasts, how it is tested, where the ingredient comes from. NEVER about safety, side effects, medications, pregnancy, conditions, who should not take it or "is it safe". Leave those topics out entirely.
+Questions ONLY about the product and routine: what it is, what it tastes like, how to take it, gummies vs honey sticks, when to take it, how long a bottle lasts, how it is tested, where the ingredient comes from. NEVER about safety, side effects, medications, pregnancy, conditions, who should not take it or "is it safe". Leave those topics out entirely.
 
 ## arch.quiz: Pick your type
 for: copy, critic | edit: learn

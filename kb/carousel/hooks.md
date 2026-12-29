@@ -87,7 +87,7 @@ for: copy | edit: learn
 ## hook.question: Question
 for: copy | edit: learn
 
-The exact question the reader would type into Google or ask a friend ("Why do I wake up at 3am?", "Gummies or capsules: which fits my day?"). Max 8 words. Slide 2 gives the short answer, then the slides explain.
+The exact question the reader would type into Google or ask a friend ("Why do I wake up at 3am?", "Gummies or honey sticks: which fits my day?"). Max 8 words. Slide 2 gives the short answer, then the slides explain.
 
 ## hook.did_you_know: Did you know
 for: copy | edit: learn

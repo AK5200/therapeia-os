@@ -30,7 +30,7 @@ CREAM STUDIO. Raw ingredients styled as hero objects on warm cream or oat seamle
 ## recipe.product_hero_scene: Product hero scene
 for: art | edit: learn
 
-INGREDIENT BED or COLOUR FIELD. The closed product, front-facing and sharp, nested at a slight angle in an overflowing bed of its signature ingredient (strawberries for the gummies, honeycomb and vanilla flowers for the honey sticks, dried roots and sage for the capsules, dark mountain rock and copper for TRUBLK), or on a real surface (travertine, dark stone, raw linen) with dramatic directional light, never a plain colour backdrop. Top-down or 45 degrees, hard morning sun, crisp shadows, one or two loose ingredients for depth.
+INGREDIENT BED or COLOUR FIELD. The closed product, front-facing and sharp, nested at a slight angle in an overflowing bed of its signature ingredient (strawberries for the gummies, honeycomb and vanilla flowers for the honey sticks, dark mountain rock and copper for TRUBLK), or on a real surface (travertine, dark stone, raw linen) with dramatic directional light, never a plain colour backdrop. Top-down or 45 degrees, hard morning sun, crisp shadows, one or two loose ingredients for depth.
 
 ## recipe.routine_scene: Routine scene
 for: art | edit: learn
