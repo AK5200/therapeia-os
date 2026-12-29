@@ -70,6 +70,10 @@ for: scripts | edit: owner
 - Household props only: mugs, kettle, laundry, phone, notebook, pots, the products. No costumes, wigs, special effects or bought props.
 - Phone on a tripod or handheld, natural daylight. Every video filmable in 30 minutes or less.
 - She may talk to camera, film without talking, or record a voiceover.
+- She is a hired creator, not our family (Deep, Dec 2026). We have no permission to film anyone else, so no husband, partner, baby, child, friend or pet of hers is ever on camera, in a photo or heard in the audio.
+- Do not rely on things only a parent or a family would own. Never ask for a baby bottle, sippy cup, toys, crib, stroller, diapers, kids' clothes or shoes, a school bag, a kids' lunch box, a child's drawing or a partner's things. Props are ordinary things any adult has at home.
+- Family life may be implied in her words or the on-screen text only (for example 'the house is finally quiet'), never shown and never needing a prop or a second person.
+- A reference that shows a husband, a baby or kids can still be used for its format, pace and hook. In our version every such beat is replaced by something she does alone (her own hands, her mug, her bag, her kitchen), and the card says exactly what replaces it.
 
 ## vid.claims: What she may say about the products
 for: scripts | edit: locked
