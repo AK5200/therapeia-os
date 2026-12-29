@@ -25,6 +25,7 @@ FORBIDDEN, stated OR implied: disease and condition names (for example anxiety, 
 for: copy, critic, compliance | edit: locked
 
 cure, cures, curing, treat, treats, treating, heal, heals, healing, prevent, prevents, preventing, reverse, reverses, diagnose, fix, detox, guaranteed, guarantee (as a result), miracle, 100% effective, no side effects, clinically proven, doctor recommended, FDA approved, pharmaceutical grade, medical grade, medicine, medicinal, plus every condition name in `comp.claims`.
+These words are blocked even inside a denial. Never write "not FDA approved" or "aren't FDA approved": the post is stopped on the phrase itself. Say it this way instead: "The FDA does not approve supplements before they are sold."
 
 ## comp.traps: Known enforcement traps for our ingredients
 for: brain, copy, critic, compliance | edit: locked
